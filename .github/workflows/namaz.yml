@@ -1,0 +1,23 @@
+name: Namaz vakitleri
+on:
+  push:
+    paths: ['araclar/vakit.mjs', '.github/workflows/namaz.yml']
+  schedule:
+    - cron: '17 1 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  al:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: node araclar/vakit.mjs
+      - run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add namaz/vakit.json
+          git diff --cached --quiet || (git commit -m "Namaz vakitleri guncellendi" && git pull --rebase && git push)
