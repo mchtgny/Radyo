@@ -25,23 +25,27 @@ final class KilitEkraniTestleri: XCTestCase {
         // Ekranı kapat: kilit düğmesine bas.
         XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
     }
-    /// Kilit ekranında o an ne yazdığını günlüğe düşürür.
+    /// Kilit ekranında o an ne olduğunu günlüğe düşürür: yazılar ve küçük bir ekran görüntüsü.
     private func yaz(_ ad: String) {
-        let L = telefon.descendants(matching: .any).allElementsBoundByIndex.prefix(400).filter { $0.exists }.map(\.label).filter { !$0.isEmpty }
-        print("EKRANDA \(ad): \(Array(NSOrderedSet(array: L)).prefix(40))")
+        for (i, satir) in telefon.debugDescription.split(separator: "\n").filter({ $0.contains("label:") }).prefix(60).enumerated() { print("EKRANDA \(ad) \(i): \(satir.prefix(220))") }
+        let g = XCUIScreen.main.screenshot().image, b = CGSize(width: 330, height: 330 * g.size.height / g.size.width)
+        let f = UIGraphicsImageRendererFormat(); f.scale = 1
+        guard let d = UIGraphicsImageRenderer(size: b, format: f).image(actions: { _ in g.draw(in: CGRect(origin: .zero, size: b)) }).jpegData(compressionQuality: 0.55) else { return }
+        let m = Array(d.base64EncodedString())
+        for (n, k) in stride(from: 0, to: m.count, by: 800).enumerated() { print("RESIM \(ad) \(n) \(String(m[k..<min(k + 800, m.count)]))") }
     }
     func testAlarmUygulamaKapaliykenCalar() {
         kur("20 saniye sonra alarm", "Alarm: 1")
-        let y = telefon.descendants(matching: .any).containing(NSPredicate(format: "label CONTAINS 'Çayı kapat'")).firstMatch
+        let y = telefon.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Çayı kapat'")).firstMatch
         let geldi = y.waitForExistence(timeout: 45); resim("alarm-caliyor"); yaz("alarm"); XCTAssertTrue(geldi, "alarm ekrana gelmedi")
-        let ertele = telefon.descendants(matching: .any).containing(NSPredicate(format: "label CONTAINS '10 dk ertele'")).firstMatch
+        let ertele = telefon.buttons.matching(NSPredicate(format: "label CONTAINS '10 dk ertele'")).firstMatch
         XCTAssertTrue(ertele.exists, "ertele dugmesi yok"); ertele.tap()
-        let bekliyor = telefon.descendants(matching: .any).containing(NSPredicate(format: "label CONTAINS 'Ertelendi'")).firstMatch
+        let bekliyor = telefon.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Ertelendi'")).firstMatch
         let oldu = bekliyor.waitForExistence(timeout: 15); resim("ertelendi"); yaz("ertelendi"); XCTAssertTrue(oldu, "erteleme sayaci gorunmedi")
     }
     func testBildirimUygulamaKapaliykenGelir() {
         kur("20 saniye sonra bildirim", "bildirim: 1")
-        let y = telefon.descendants(matching: .any).containing(NSPredicate(format: "label CONTAINS[c] 'Tansiyon ilacı'")).firstMatch
+        let y = telefon.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'Tansiyon ilacı'")).firstMatch
         let geldi = y.waitForExistence(timeout: 45); resim("bildirim-geldi"); yaz("bildirim"); XCTAssertTrue(geldi, "bildirim ekrana gelmedi")
     }
 }
