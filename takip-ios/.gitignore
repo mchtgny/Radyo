@@ -1,0 +1,4 @@
+*.xcodeproj
+Uygulama/Info.plist
+Parca/Info.plist
+build/

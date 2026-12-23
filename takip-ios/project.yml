@@ -1,0 +1,61 @@
+name: Takip
+options:
+  bundleIdPrefix: com.mchtgny
+  deploymentTarget: {iOS: "26.0"}
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Takip:
+    type: application
+    platform: iOS
+    sources:
+      - path: Uygulama
+        excludes: [www]
+      - path: Uygulama/www
+        type: folder
+        buildPhase: resources
+      - Ortak
+    info:
+      path: Uygulama/Info.plist
+      properties:
+        CFBundleDisplayName: Takip Defteri
+        CFBundleDevelopmentRegion: tr
+        UILaunchScreen: {}
+        NSAlarmKitUsageDescription: Kurduğun alarmların, ekran kapalıyken ve telefon sessizdeyken de çalması için.
+        NSSupportsLiveActivities: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base: {PRODUCT_BUNDLE_IDENTIFIER: com.mchtgny.takip}
+    dependencies:
+      - target: TakipParca
+  TakipParca:
+    type: app-extension
+    platform: iOS
+    sources: [Parca, Ortak]
+    info:
+      path: Parca/Info.plist
+      properties:
+        CFBundleDisplayName: Takip Defteri
+        NSExtension: {NSExtensionPointIdentifier: com.apple.widgetkit-extension}
+    settings:
+      base: {PRODUCT_BUNDLE_IDENTIFIER: com.mchtgny.takip.parca}
+  TakipTestleri:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Testler]
+    dependencies: [{target: Takip}]
+    settings: {base: {GENERATE_INFOPLIST_FILE: true}}
+  TakipEkranTestleri:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [EkranTestleri]
+    dependencies: [{target: Takip}]
+    settings: {base: {GENERATE_INFOPLIST_FILE: true}}
+schemes:
+  Takip:
+    build: {targets: {Takip: all}}
+    test: {targets: [TakipTestleri, TakipEkranTestleri]}

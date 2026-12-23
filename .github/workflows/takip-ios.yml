@@ -1,0 +1,27 @@
+name: Takip iPhone
+on:
+  push:
+    paths: ['takip-ios/**', '.github/workflows/takip-ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dene:
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults: {run: {working-directory: takip-ios}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test kopru.test.js
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Derle ve dene
+        run: |
+          set -o pipefail
+          xcodebuild test -project Takip.xcodeproj -scheme Takip -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' -resultBundlePath build/sonuc.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning: .*(AlarmKit|deprecated)|Test Case|Executed|\*\* TEST|failed" || (tail -60 build.log; exit 1)
+      - name: Ekran goruntuleri
+        if: always()
+        run: xcrun xcresulttool export attachments --path build/sonuc.xcresult --output-path build/resimler || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: sonuc, path: takip-ios/build/resimler, if-no-files-found: ignore}
