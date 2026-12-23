@@ -1,0 +1,21 @@
+name: Foto adaylari
+on:
+  push:
+    paths: ['araclar/foto.mjs', '.github/workflows/foto.yml']
+permissions:
+  contents: write
+jobs:
+  al:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: node araclar/foto.mjs
+      - run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git checkout --orphan adaylar
+          git rm -rfq . && mkdir a && cp /tmp/a/* a/ && git add a
+          git commit -qm "Foto adaylari" && git push -f origin adaylar
