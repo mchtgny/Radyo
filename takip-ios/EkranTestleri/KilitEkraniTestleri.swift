@@ -22,15 +22,26 @@ final class KilitEkraniTestleri: XCTestCase {
         let t = app.webViews.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", beklenen)).firstMatch
         let oldu = t.waitForExistence(timeout: 15); resim("kuruldu"); XCTAssertTrue(oldu, "kurulum mesaji gelmedi: \(app.webViews.staticTexts.allElementsBoundByIndex.map(\.label))")
         XCUIDevice.shared.press(.home)
+        // Ekranı kapat: kilit düğmesine bas.
+        XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
+    }
+    /// Kilit ekranında o an ne yazdığını günlüğe düşürür.
+    private func yaz(_ ad: String) {
+        let L = telefon.descendants(matching: .any).allElementsBoundByIndex.prefix(400).filter { $0.exists }.map(\.label).filter { !$0.isEmpty }
+        print("EKRANDA \(ad): \(Array(NSOrderedSet(array: L)).prefix(40))")
     }
     func testAlarmUygulamaKapaliykenCalar() {
         kur("20 saniye sonra alarm", "Alarm: 1")
         let y = telefon.descendants(matching: .any).containing(NSPredicate(format: "label CONTAINS 'Çayı kapat'")).firstMatch
-        let geldi = y.waitForExistence(timeout: 45); resim("alarm-caliyor"); XCTAssertTrue(geldi, "alarm ekrana gelmedi")
+        let geldi = y.waitForExistence(timeout: 45); resim("alarm-caliyor"); yaz("alarm"); XCTAssertTrue(geldi, "alarm ekrana gelmedi")
+        let ertele = telefon.descendants(matching: .any).containing(NSPredicate(format: "label CONTAINS '10 dk ertele'")).firstMatch
+        XCTAssertTrue(ertele.exists, "ertele dugmesi yok"); ertele.tap()
+        let bekliyor = telefon.descendants(matching: .any).containing(NSPredicate(format: "label CONTAINS 'Ertelendi'")).firstMatch
+        let oldu = bekliyor.waitForExistence(timeout: 15); resim("ertelendi"); yaz("ertelendi"); XCTAssertTrue(oldu, "erteleme sayaci gorunmedi")
     }
     func testBildirimUygulamaKapaliykenGelir() {
         kur("20 saniye sonra bildirim", "bildirim: 1")
         let y = telefon.descendants(matching: .any).containing(NSPredicate(format: "label CONTAINS[c] 'Tansiyon ilacı'")).firstMatch
-        let geldi = y.waitForExistence(timeout: 45); resim("bildirim-geldi"); XCTAssertTrue(geldi, "bildirim ekrana gelmedi")
+        let geldi = y.waitForExistence(timeout: 45); resim("bildirim-geldi"); yaz("bildirim"); XCTAssertTrue(geldi, "bildirim ekrana gelmedi")
     }
 }

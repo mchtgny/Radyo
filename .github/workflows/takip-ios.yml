@@ -18,7 +18,7 @@ jobs:
       - name: Derle ve dene
         run: |
           set -o pipefail
-          xcodebuild test -project Takip.xcodeproj -scheme Takip -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' -resultBundlePath build/sonuc.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning: .*(AlarmKit|deprecated)|Test Case|Executed|\*\* TEST|failed" || (tail -60 build.log; exit 1)
+          xcodebuild test -project Takip.xcodeproj -scheme Takip -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' -resultBundlePath build/sonuc.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning: .*(AlarmKit|deprecated)|Test Case|EKRANDA|Executed|\*\* TEST|failed" || (tail -60 build.log; exit 1)
       - name: Ekran goruntuleri
         if: always()
         run: xcrun xcresulttool export attachments --path build/sonuc.xcresult --output-path build/resimler || true
