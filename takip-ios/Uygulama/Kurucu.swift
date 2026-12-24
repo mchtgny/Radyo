@@ -100,12 +100,12 @@ enum Kartlar {
     static func kur(_ L: [Bildirim]) async -> Set<String> {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { print("KART kapali"); return [] }
         var r = Set<String>()
-        for b in L.prefix(enCok) {
+        for (sira, b) in L.prefix(enCok).enumerated() {
             let t = Date(timeIntervalSince1970: b.zaman / 1000)
             let bilgi = HatirlatmaBilgisi(kimlik: b.id, ad: b.baslik, alt: b.metin, zaman: t)
             do {
                 _ = try Activity.request(attributes: bilgi,
-                                         content: .init(state: .init(), staleDate: nil, relevanceScore: 50),
+                                         content: .init(state: .init(), staleDate: nil, relevanceScore: Double(50 + sira)),
                                          pushType: nil, style: .standard,
                                          alertConfiguration: AlertConfiguration(title: "\(b.baslik)", body: "\(b.metin)", sound: .default),
                                          start: t)

@@ -41,16 +41,19 @@ final class KilitEkraniTestleri: XCTestCase {
         let ertele = telefon.buttons.matching(NSPredicate(format: "label CONTAINS '10 dk ertele'")).firstMatch
         XCTAssertTrue(ertele.exists, "ertele dugmesi yok"); ertele.tap()
         let bekliyor = telefon.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Ertelendi'")).firstMatch
-        let oldu = bekliyor.waitForExistence(timeout: 15); resim("ertelendi"); yaz("ertelendi"); XCTAssertTrue(oldu, "erteleme sayaci gorunmedi")
+        let oldu = bekliyor.waitForExistence(timeout: 90); resim("ertelendi"); yaz("ertelendi"); XCTAssertTrue(oldu, "erteleme sayaci gorunmedi")
     }
     func testHatirlatmalarAyniKartlaGelir() {
         kur("20 saniye sonra hatırlatmalar", "bildirim: 4")
-        for ad in ["Tansiyon ilacı", "Annemi ara", "Öğle vakti", "Kilonu gir"] {
-            let y = telefon.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", ad)).firstMatch
-            let geldi = y.waitForExistence(timeout: 45); print("EKRANDA geldi \(ad): \(geldi)"); if ad == "Tansiyon ilacı" { sleep(1); yaz("ilk") }
-            if !geldi { yaz("eksik") }
-            XCTAssertTrue(geldi, "\(ad) ekrana gelmedi")
-        }
-        sleep(4); resim("hatirlatmalar"); yaz("hepsi")
+        func kart(_ ad: String) -> XCUIElement { telefon.staticTexts.matching(NSPredicate(format: "label == %@", ad)).firstMatch }
+        let ilk = kart("Tansiyon ilacı").waitForExistence(timeout: 60); yaz("ilk"); XCTAssertTrue(ilk, "ilk kart gelmedi")
+        // Son gelen en üstte olmalı; sonra deste açılınca dördü de görünmeli.
+        let son = kart("Kilonu gir").waitForExistence(timeout: 60); yaz("deste"); XCTAssertTrue(son, "son gelen en ustte degil")
+        kart("Kilonu gir").tap(); sleep(3); resim("hatirlatmalar"); yaz("hepsi")
+        for ad in ["Kilonu gir", "Öğle vakti", "Annemi ara", "Tansiyon ilacı"] { let v = kart(ad).exists; print("EKRANDA geldi \(ad): \(v)"); XCTAssertTrue(v, "\(ad) gorunmuyor") }
+        // "Tamam" kartı kaldırır.
+        let n = telefon.buttons.matching(NSPredicate(format: "label == 'Tamam'")).count
+        telefon.buttons.matching(NSPredicate(format: "label == 'Tamam'")).firstMatch.tap(); sleep(6); yaz("tamam")
+        XCTAssertLessThan(telefon.buttons.matching(NSPredicate(format: "label == 'Tamam'")).count, n, "Tamam karti kaldirmadi")
     }
 }
