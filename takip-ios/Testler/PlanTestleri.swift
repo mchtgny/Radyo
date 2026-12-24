@@ -36,4 +36,9 @@ final class PlanTestleri: XCTestCase {
         XCTAssertEqual(Tur.bul("not:kilo-hatirlat:2026-12-24:08:00"), .kilo); XCTAssertEqual(Tur.bul("er:n1"), .not); XCTAssertEqual(Tur.bul("sy:1"), .sayac); XCTAssertEqual(Tur.bul("is:1"), .isler); XCTAssertEqual(Tur.bul("tm"), .sure)
         for t in Tur.allCases { XCTAssertNotNil(UIImage(systemName: t.simge), t.simge) }
     }
+    func testYedekBildirim() {
+        let b = Bildirim(id: "il:1", zaman: 1_000_000, baslik: "b", metin: "")
+        XCTAssertEqual(Plan.bildirimZamani(b, kartVar: false).timeIntervalSince1970, 1000)
+        XCTAssertEqual(Plan.bildirimZamani(b, kartVar: true).timeIntervalSince1970, 1120)
+    }
 }

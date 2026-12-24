@@ -2,6 +2,7 @@ import ActivityKit
 import AlarmKit
 import AppIntents
 import SwiftUI
+import UserNotifications
 
 /// Alarmın kilit ekranındaki geri sayımına (erteleme) taşınan bilgi.
 nonisolated struct AlarmBilgisi: AlarmMetadata {
@@ -70,7 +71,7 @@ nonisolated enum Tur: String, CaseIterable {
     }
 }
 
-/// Karttaki "Tamam": kartı kaldırır.
+/// Karttaki "Tamam": kartı kaldırır, yedek bildirimi iptal eder.
 struct KartiKapat: LiveActivityIntent {
     static let title: LocalizedStringResource = "Tamam"
     static let isDiscoverable = false
@@ -78,6 +79,9 @@ struct KartiKapat: LiveActivityIntent {
     init() {}
     init(kimlik: String) { self.kimlik = kimlik }
     func perform() async throws -> some IntentResult {
+        let m = UNUserNotificationCenter.current()
+        m.removePendingNotificationRequests(withIdentifiers: [kimlik])
+        m.removeDeliveredNotifications(withIdentifiers: [kimlik])
         for a in Activity<HatirlatmaBilgisi>.activities where a.attributes.kimlik == kimlik { await a.end(nil, dismissalPolicy: .immediate) }
         return .result()
     }

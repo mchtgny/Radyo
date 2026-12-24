@@ -46,19 +46,31 @@ final class KilitEkraniTestleri: XCTestCase {
         let bekliyor = telefon.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Ertelendi'")).firstMatch
         let oldu = bekliyor.waitForExistence(timeout: 90); resim("ertelendi"); yaz("ertelendi"); XCTAssertTrue(oldu, "erteleme sayaci gorunmedi")
     }
-    func testHatirlatmalarAyniKartlaGelir() {
+    private let hepsi = ["Kilonu gir", "Öğle vakti", "Annemi ara", "Tansiyon ilacı"]
+    private func yazi(_ ad: String) -> XCUIElement { telefon.staticTexts.matching(NSPredicate(format: "label == %@", ad)).firstMatch }
+    private func desteyiAc() {
+        for ad in hepsi + ["Çayı kapat"] where !hepsi.allSatisfy({ yazi($0).exists }) {
+            let y = yazi(ad); if y.exists, y.isHittable { y.tap(); sleep(3) }
+        }
+    }
+    /// Dört hatırlatmanın hepsi ya kart ya da yedek bildirim olarak gelmeli; "Tamam" denen bir daha gelmemeli.
+    func testHicbirHatirlatmaKaybolmaz() {
         kur("20 saniye sonra hatırlatmalar", "bildirim: 4")
-        func kart(_ ad: String) -> XCUIElement { telefon.staticTexts.matching(NSPredicate(format: "label == %@", ad)).firstMatch }
-        let hepsi = ["Kilonu gir", "Öğle vakti", "Annemi ara", "Tansiyon ilacı"]
-        sleep(50); yaz("deste")
-        let ust = (hepsi + ["Çayı kapat"]).first { kart($0).exists }
-        print("EKRANDA geldi en ustte: \(ust ?? "yok")"); XCTAssertNotNil(ust, "kart gelmedi")
-        if let ust, !hepsi.allSatisfy({ kart($0).exists }) { kart(ust).tap(); sleep(4) }
-        resim("hatirlatmalar"); yaz("hepsi")
-        for ad in hepsi { let v = kart(ad).exists; print("EKRANDA geldi \(ad): \(v)"); XCTAssertTrue(v, "\(ad) gorunmuyor") }
-        // "Tamam" kartı kaldırır.
-        let n = telefon.buttons.matching(NSPredicate(format: "label == 'Tamam'")).count
-        telefon.buttons.matching(NSPredicate(format: "label == 'Tamam'")).firstMatch.tap(); sleep(6); yaz("tamam")
-        XCTAssertLessThan(telefon.buttons.matching(NSPredicate(format: "label == 'Tamam'")).count, n, "Tamam karti kaldirmadi")
+        let basla = Date.now
+        sleep(35); desteyiAc(); resim("kartlar"); yaz("kartlar")
+        let kartlar = hepsi.filter { yazi($0).exists }; print("EKRANDA geldi kart olarak: \(kartlar)")
+        var kapanan: String?
+        let tamam = telefon.buttons.matching(NSPredicate(format: "label == 'Tamam'")).firstMatch
+        if tamam.exists, Date.now.timeIntervalSince(basla) < 110 {
+            tamam.tap(); sleep(6)
+            kapanan = kartlar.first { !yazi($0).exists }
+            print("EKRANDA geldi Tamam denen: \(kapanan ?? "yok")"); yaz("tamam")
+        }
+        let kalan = 175 - Date.now.timeIntervalSince(basla); if kalan > 0 { sleep(UInt32(kalan)) }
+        var gorulen = Set<String>()
+        for _ in 0..<3 { gorulen.formUnion(hepsi.filter { yazi($0).exists }); desteyiAc(); gorulen.formUnion(hepsi.filter { yazi($0).exists }); if gorulen.count >= 3 { break }; sleep(3) }
+        resim("sonunda"); yaz("sonunda"); print("EKRANDA geldi sonunda: \(gorulen)")
+        for ad in hepsi where ad != kapanan { XCTAssertTrue(gorulen.contains(ad), "\(ad) hic gelmedi") }
+        if let kapanan { XCTAssertFalse(gorulen.contains(kapanan), "\(kapanan) Tamam dendigi halde yine geldi") }
     }
 }

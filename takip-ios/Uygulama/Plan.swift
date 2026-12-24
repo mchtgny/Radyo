@@ -64,6 +64,12 @@ enum Plan {
         Array(L.filter { $0.zaman / 1000 > simdi.timeIntervalSince1970 + 1 }.sorted { $0.zaman < $1.zaman }.prefix(enCok))
     }
 
+    /// Kartı olan hatırlatmanın yedek bildirimi bu kadar sonra gelir.
+    static let yedek: TimeInterval = 120
+    static func bildirimZamani(_ b: Bildirim, kartVar: Bool) -> Date {
+        Date(timeIntervalSince1970: b.zaman / 1000 + (kartVar ? yedek : 0))
+    }
+
     /// Bir kez çalacak alarmın zamanı: verilmişse o, yoksa saatin bir sonraki gelişi.
     static func birKez(_ a: Alarm_, simdi: Date, takvim: Calendar = .current) -> Date? {
         if let z = a.zaman { let d = Date(timeIntervalSince1970: z / 1000); return d > simdi ? d : nil }

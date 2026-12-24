@@ -75,12 +75,13 @@ actor Kurucu {
             s.hata.append("Bildirim izni verilmedi"); return
         }
         let kart = await Kartlar.kur(L)
-        s.bildirim += kart.count
-        for b in L where !kart.contains(b.id) {
+        // iOS kabul ettiği kartı bazen hiç göstermiyor (benzetimde görüldü). Bu yüzden kartı olanın da bildirimi kurulur:
+        // kartta "Tamam"a basılmazsa kısa süre sonra gelir, basılırsa iptal olur.
+        for b in L {
             let i = UNMutableNotificationContent()
             i.title = b.baslik; i.body = b.metin.isEmpty ? Tur.bul(b.id).ad : b.metin; i.sound = .default
             i.threadIdentifier = "takip"
-            let t = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: Date(timeIntervalSince1970: b.zaman / 1000))
+            let t = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: Plan.bildirimZamani(b, kartVar: kart.contains(b.id)))
             do {
                 try await m.add(UNNotificationRequest(identifier: b.id, content: i, trigger: UNCalendarNotificationTrigger(dateMatching: t, repeats: false)))
                 s.bildirim += 1
@@ -90,7 +91,7 @@ actor Kurucu {
 }
 
 /// En yakın hatırlatmalar kilit ekranına alarmla aynı kart olarak kurulur (iOS zamanı gelince kendisi açar).
-/// iOS kartı kabul etmezse hatırlatma kaybolmaz: aynı simgeyle bildirim olarak gelir.
+/// Kart hiç görünmese de hatırlatma kaybolmaz: arkasından aynı simgeyle bildirim gelir.
 enum Kartlar {
     static let enCok = 6
 
