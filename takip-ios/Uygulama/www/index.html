@@ -2,10 +2,10 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Takip Defteri</title>
 <style>body{margin:0;padding:90px 22px;background:#0E1024;color:#ECEEFA;font:17px/1.5 -apple-system,system-ui}button{display:block;width:100%;height:66px;margin:0 0 16px;border:0;border-radius:22px;background:linear-gradient(100deg,#6F68D8,#544CB4);color:#fff;font:700 17px -apple-system}#d{min-height:60px;color:#F2B8A0}</style></head>
 <body><h1>Alarm denemesi</h1><p>Düğmeye bas, izinleri ver, telefonu kilitle.</p>
-<button id="a">20 saniye sonra alarm</button><button id="b">20 saniye sonra bildirim</button><p id="d" role="status">Hazır</p>
+<button id="a">20 saniye sonra alarm</button><button id="b">20 saniye sonra hatırlatmalar</button><p id="d" role="status">Hazır</p>
 <script src="takip-kopru.js"></script>
 <script>
 const d=document.getElementById('d'),yaz=r=>{d.textContent=r?'Kuruldu. Alarm: '+r.alarm+', bildirim: '+r.bildirim+(r.hata.length?', hata: '+r.hata.join('; '):''):'Bu sayfa iPhone uygulamasının içinde değil'},ol=e=>{d.textContent='Hata: '+e};
 document.getElementById('a').onclick=()=>{const t=new Date(Date.now()+20000);takipKopru.yolla([{id:'deneme',hm:String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'),days:[],ad:'Çayı kapat',on:true,due:+t}],[]).then(yaz,ol)};
-document.getElementById('b').onclick=()=>takipKopru.yolla([],[{id:'deneme-b',at:Date.now()+20000,title:'Tansiyon ilacı',body:'Kahvaltıdan sonra 1 tablet'}]).then(yaz,ol);
+document.getElementById('b').onclick=()=>{const n=Date.now();takipKopru.yolla([],[{id:'il:1',at:n+20000,title:'Tansiyon ilacı',body:'Kahvaltıdan sonra 1 tablet'},{id:'not:1',at:n+23000,title:'Annemi ara',body:'Doktor randevusunu sor'},{id:'nz:1',at:n+26000,title:'Öğle vakti',body:'İstanbul'},{id:'not:kilo-hatirlat:1',at:n+29000,title:'Kilonu gir',body:'Tartıl ve yaz'}]).then(yaz,ol)};
 </script></body></html>

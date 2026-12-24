@@ -29,7 +29,7 @@ targets:
         NSSupportsLiveActivities: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
     settings:
-      base: {PRODUCT_BUNDLE_IDENTIFIER: com.mchtgny.takip}
+      base: {PRODUCT_BUNDLE_IDENTIFIER: com.mchtgny.takip, ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon}
     dependencies:
       - target: TakipParca
   TakipParca:

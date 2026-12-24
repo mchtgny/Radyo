@@ -31,4 +31,9 @@ final class PlanTestleri: XCTestCase {
         let r = Plan.siradakiler(L, simdi: s)
         XCTAssertEqual(r.count, 60); XCTAssertEqual(r.first?.id, "99"); XCTAssertFalse(r.contains { $0.id == "eski" })
     }
+    func testHerTurunSimgesi() {
+        XCTAssertEqual(Tur.bul("il:a:2026-12-24:09:00"), .ilac); XCTAssertEqual(Tur.bul("ie:a:09:00"), .ilac); XCTAssertEqual(Tur.bul("nz:2026-12-24:1"), .namaz)
+        XCTAssertEqual(Tur.bul("not:kilo-hatirlat:2026-12-24:08:00"), .kilo); XCTAssertEqual(Tur.bul("er:n1"), .not); XCTAssertEqual(Tur.bul("sy:1"), .sayac); XCTAssertEqual(Tur.bul("is:1"), .isler); XCTAssertEqual(Tur.bul("tm"), .sure)
+        for t in Tur.allCases { XCTAssertNotNil(UIImage(systemName: t.simge), t.simge) }
+    }
 }

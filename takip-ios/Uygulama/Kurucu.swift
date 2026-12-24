@@ -1,3 +1,4 @@
+import ActivityKit
 import AlarmKit
 import SwiftUI
 import UserNotifications
@@ -67,19 +68,50 @@ actor Kurucu {
     private func bildirimleriKur(_ liste: [Bildirim], _ s: inout Sonuc) async {
         let m = UNUserNotificationCenter.current()
         m.removeAllPendingNotificationRequests()
+        await Kartlar.kaldir()
         let L = Plan.siradakiler(liste, simdi: .now)
         guard !L.isEmpty else { return }
         guard (try? await m.requestAuthorization(options: [.alert, .sound, .badge])) == true else {
             s.hata.append("Bildirim izni verilmedi"); return
         }
-        for b in L {
+        let kart = await Kartlar.kur(L)
+        s.bildirim += kart.count
+        for b in L where !kart.contains(b.id) {
             let i = UNMutableNotificationContent()
-            i.title = b.baslik; i.body = b.metin; i.sound = .default
+            i.title = b.baslik; i.body = b.metin.isEmpty ? Tur.bul(b.id).ad : b.metin; i.sound = .default
+            i.threadIdentifier = "takip"
             let t = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: Date(timeIntervalSince1970: b.zaman / 1000))
             do {
                 try await m.add(UNNotificationRequest(identifier: b.id, content: i, trigger: UNCalendarNotificationTrigger(dateMatching: t, repeats: false)))
                 s.bildirim += 1
             } catch { s.hata.append("\(b.baslik): \(error.localizedDescription)") }
         }
+    }
+}
+
+/// En yakın hatırlatmalar kilit ekranına alarmla aynı kart olarak kurulur (iOS zamanı gelince kendisi açar).
+/// iOS kartı kabul etmezse hatırlatma kaybolmaz: aynı simgeyle bildirim olarak gelir.
+enum Kartlar {
+    static let enCok = 6
+
+    static func kaldir() async {
+        for a in Activity<HatirlatmaBilgisi>.activities { await a.end(nil, dismissalPolicy: .immediate) }
+    }
+    static func kur(_ L: [Bildirim]) async -> Set<String> {
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else { print("KART kapali"); return [] }
+        var r = Set<String>()
+        for b in L.prefix(enCok) {
+            let t = Date(timeIntervalSince1970: b.zaman / 1000)
+            let bilgi = HatirlatmaBilgisi(kimlik: b.id, ad: b.baslik, alt: b.metin, zaman: t)
+            do {
+                _ = try Activity.request(attributes: bilgi,
+                                         content: .init(state: .init(), staleDate: nil, relevanceScore: 50),
+                                         pushType: nil, style: .standard,
+                                         alertConfiguration: AlertConfiguration(title: "\(b.baslik)", body: "\(b.metin)", sound: .default),
+                                         start: t)
+                r.insert(b.id)
+            } catch { print("KART olmadi \(b.id): \(error)"); break }
+        }
+        return r
     }
 }

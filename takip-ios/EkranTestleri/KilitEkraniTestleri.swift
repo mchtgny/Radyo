@@ -43,9 +43,14 @@ final class KilitEkraniTestleri: XCTestCase {
         let bekliyor = telefon.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Ertelendi'")).firstMatch
         let oldu = bekliyor.waitForExistence(timeout: 15); resim("ertelendi"); yaz("ertelendi"); XCTAssertTrue(oldu, "erteleme sayaci gorunmedi")
     }
-    func testBildirimUygulamaKapaliykenGelir() {
-        kur("20 saniye sonra bildirim", "bildirim: 1")
-        let y = telefon.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'Tansiyon ilacı'")).firstMatch
-        let geldi = y.waitForExistence(timeout: 45); resim("bildirim-geldi"); yaz("bildirim"); XCTAssertTrue(geldi, "bildirim ekrana gelmedi")
+    func testHatirlatmalarAyniKartlaGelir() {
+        kur("20 saniye sonra hatırlatmalar", "bildirim: 4")
+        for ad in ["Tansiyon ilacı", "Annemi ara", "Öğle vakti", "Kilonu gir"] {
+            let y = telefon.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", ad)).firstMatch
+            let geldi = y.waitForExistence(timeout: 45); print("EKRANDA geldi \(ad): \(geldi)"); if ad == "Tansiyon ilacı" { sleep(1); yaz("ilk") }
+            if !geldi { yaz("eksik") }
+            XCTAssertTrue(geldi, "\(ad) ekrana gelmedi")
+        }
+        sleep(4); resim("hatirlatmalar"); yaz("hepsi")
     }
 }
