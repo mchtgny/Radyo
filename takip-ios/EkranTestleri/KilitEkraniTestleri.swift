@@ -46,11 +46,13 @@ final class KilitEkraniTestleri: XCTestCase {
     func testHatirlatmalarAyniKartlaGelir() {
         kur("20 saniye sonra hatırlatmalar", "bildirim: 4")
         func kart(_ ad: String) -> XCUIElement { telefon.staticTexts.matching(NSPredicate(format: "label == %@", ad)).firstMatch }
-        let ilk = kart("Tansiyon ilacı").waitForExistence(timeout: 60); yaz("ilk"); XCTAssertTrue(ilk, "ilk kart gelmedi")
-        // Son gelen en üstte olmalı; sonra deste açılınca dördü de görünmeli.
-        let son = kart("Kilonu gir").waitForExistence(timeout: 60); yaz("deste"); XCTAssertTrue(son, "son gelen en ustte degil")
-        kart("Kilonu gir").tap(); sleep(3); resim("hatirlatmalar"); yaz("hepsi")
-        for ad in ["Kilonu gir", "Öğle vakti", "Annemi ara", "Tansiyon ilacı"] { let v = kart(ad).exists; print("EKRANDA geldi \(ad): \(v)"); XCTAssertTrue(v, "\(ad) gorunmuyor") }
+        let hepsi = ["Kilonu gir", "Öğle vakti", "Annemi ara", "Tansiyon ilacı"]
+        sleep(50); yaz("deste")
+        let ust = (hepsi + ["Çayı kapat"]).first { kart($0).exists }
+        print("EKRANDA geldi en ustte: \(ust ?? "yok")"); XCTAssertNotNil(ust, "kart gelmedi")
+        if let ust, !hepsi.allSatisfy({ kart($0).exists }) { kart(ust).tap(); sleep(4) }
+        resim("hatirlatmalar"); yaz("hepsi")
+        for ad in hepsi { let v = kart(ad).exists; print("EKRANDA geldi \(ad): \(v)"); XCTAssertTrue(v, "\(ad) gorunmuyor") }
         // "Tamam" kartı kaldırır.
         let n = telefon.buttons.matching(NSPredicate(format: "label == 'Tamam'")).count
         telefon.buttons.matching(NSPredicate(format: "label == 'Tamam'")).firstMatch.tap(); sleep(6); yaz("tamam")

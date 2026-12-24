@@ -105,7 +105,7 @@ enum Kartlar {
             let bilgi = HatirlatmaBilgisi(kimlik: b.id, ad: b.baslik, alt: b.metin, zaman: t)
             do {
                 _ = try Activity.request(attributes: bilgi,
-                                         content: .init(state: .init(), staleDate: nil, relevanceScore: Double(50 + sira)),
+                                         content: .init(state: .init(), staleDate: nil, relevanceScore: Double(1000 + sira)),
                                          pushType: nil, style: .standard,
                                          alertConfiguration: AlertConfiguration(title: "\(b.baslik)", body: "\(b.metin)", sound: .default),
                                          start: t)
