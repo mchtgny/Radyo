@@ -39,7 +39,10 @@ final class KilitEkraniTestleri: XCTestCase {
         let y = telefon.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Çayı kapat'")).firstMatch
         let geldi = y.waitForExistence(timeout: 45); resim("alarm-caliyor"); yaz("alarm"); XCTAssertTrue(geldi, "alarm ekrana gelmedi")
         let ertele = telefon.buttons.matching(NSPredicate(format: "label CONTAINS '10 dk ertele'")).firstMatch
-        XCTAssertTrue(ertele.exists, "ertele dugmesi yok"); ertele.tap()
+        XCTAssertTrue(ertele.exists, "ertele dugmesi yok")
+        var basis = 0
+        while basis < 4, ertele.exists { sleep(2); if ertele.isHittable { ertele.tap(); basis += 1 }; sleep(4) }
+        print("EKRANDA geldi ertele icin basis: \(basis)")
         let bekliyor = telefon.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Ertelendi'")).firstMatch
         let oldu = bekliyor.waitForExistence(timeout: 90); resim("ertelendi"); yaz("ertelendi"); XCTAssertTrue(oldu, "erteleme sayaci gorunmedi")
     }
