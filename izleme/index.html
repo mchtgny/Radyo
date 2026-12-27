@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https://i.ytimg.com https://*.ggpht.com https://*.googleusercontent.com; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client https://www.youtube.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https://i.ytimg.com https://*.ggpht.com https://*.googleusercontent.com; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FDF1ED" media="(prefers-color-scheme:light)">
@@ -16,6 +16,7 @@
 <div id="secim" hidden></div>
 <nav id="menu" aria-label="Sayfalar"></nav>
 <dialog id="pencere"></dialog>
+<dialog id="oynatici" aria-label="Video"></dialog>
 <div id="bildirim" role="status" aria-live="polite"></div>
 <noscript>Bu sayfa için JavaScript açık olmalı.</noscript>
 <script type="module" src="app.js"></script>

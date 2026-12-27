@@ -54,6 +54,7 @@ const HATA = {
   api_kapali: ['YouTube Data API v3 kapalı', 'Google girişi çalıştı. Projende API’yi etkinleştir, birkaç dakika bekleyip yeniden dene.', 'api'],
   kota: ['YouTube’un günlük sorgu sınırı doldu', 'Sınır Pasifik saatine göre gece yarısı sıfırlanır.', 'yeni'],
   ag: ['YouTube’a ulaşılamadı', 'İnternet bağlantını kontrol edip yeniden dene.', 'yeni'],
+  arama_kota: ['Bugünkü arama sınırı doldu', 'YouTube günde sınırlı sayıda aramaya izin veriyor. Popüler, abonelikler ve listelerin çalışmaya devam eder.', null],
   bulunamadi: ['Bulunamadı', 'Liste ya da video silinmiş veya özel olabilir.', null],
 };
 const hataBilgi = k => HATA[k] || ['Beklenmeyen bir hata oldu', String(k), 'yon'];
@@ -73,7 +74,9 @@ const MANZARA = `<svg viewBox="0 0 1000 372" preserveAspectRatio="xMidYMax slice
 <path fill="url(#gk)" d="M0 0h1000v372H0z"/><g fill="#FFF3E2"><circle cx="90" cy="52" r="1.8"/><circle cx="218" cy="92" r="1.4"/><circle cx="352" cy="40" r="2"/><circle cx="470" cy="78" r="1.3"/><circle cx="905" cy="34" r="1.8"/><circle cx="962" cy="96" r="1.4"/><circle cx="560" cy="28" r="1.5"/></g>
 <path fill="#54457F" d="M0 262c120-52 210-40 330-8s230 20 350-22 220-30 320 6v134H0z"/><path fill="#343468" d="M0 306c160-44 300-14 460-2s330-42 540-18v86H0z"/><path fill="#23265C" d="M0 340c220-26 420 4 620-6s280-14 380-2v40H0z"/></svg>`;
 const resim = (u, a = '') => /^https:\/\//.test(u || '') ? `<img src="${kac(u)}" alt="${kac(a)}" loading="lazy" referrerpolicy="no-referrer">` : '';
-const izleLink = (v, sinif = 'd ana') => `<a class="${sinif}" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener">İzle</a>`;
+const izleLink = v => `<button class="d ana" data-is="oynat" data-v="${kac(v.id)}">İzle</button>`;
+const OYNAT = simge('<path d="M8.500 6.200v11.600l9.200-5.800z" fill="currentColor"/>');
+const kapakD = v => `<button class="kpk" data-is="oynat" data-v="${kac(v.id)}" aria-label="Oynat: ${kac(v.ad)}">${resim(v.kapak)}${v.sure ? `<i>${sureYaz(v.sure)}</i>` : v.canli ? '<i>Canlı</i>' : ''}</button>`;
 const baglanDugme = () => `<button class="d ana" data-is="baglan" ${D.mesgul ? 'disabled' : ''}>${D.mesgul ? 'Google bekleniyor…' : G.suresiDoldu() ? 'Google’a yeniden bağlan' : 'Google ile bağlan'}</button>`;
 
 function siraliPlanlar(t = Date.now()) {
@@ -86,21 +89,35 @@ function siraEkrani() {
   const one = D.acikPlan && acik ? acik : s.find(x => !x.d.bitti);
   const v = one && P.siradaki(one.p);
   const tepe = v ? `<section class="tepe">${MANZARA}<div class="y"><p>${one.d.vakti ? 'Şimdi izleme vakti' : one.d.ertelendi ? `Ertelendi: ${anYaz(one.d.sonraki)}` : one.d.sonraki ? anYaz(one.d.sonraki) : 'Sırada'}</p><h1>${kac(v.ad)}</h1><p class="tek">${kac(v.kanal)}${v.sure ? ` · ${sureYaz(v.sure)}` : ''}</p>
-    <div class="dizi">${izleLink(v)}<button class="d" data-is="izledim" data-p="${one.p.id}" data-v="${kac(v.id)}">İzledim</button><button class="d" data-is="ertele" data-p="${one.p.id}">Ertele</button></div></div><div class="perde">${resim(v.kapak)}</div></section>`
-    : `<section class="tepe">${MANZARA}<div class="y"><h1>${planlar.length ? 'Hepsini izledin' : 'Ne izlemek istersin?'}</h1><p>${planlar.length ? 'Yeni bir liste seçebilirsin.' : 'Video ya da liste seç, saatini belirle.'}</p><div class="dizi">${G.bagliMi() ? '<button class="d ana" data-sayfa="kitap">Video seç</button>' : baglanDugme()}</div></div><div class="perde"></div></section>`;
+    <div class="dizi">${izleLink(v)}<button class="d" data-is="izledim" data-p="${one.p.id}" data-v="${kac(v.id)}">İzledim</button><button class="d" data-is="ertele" data-p="${one.p.id}">Ertele</button></div></div><button class="perde" data-is="oynat" data-v="${kac(v.id)}" aria-label="Videoyu oynat">${resim(v.kapak)}<span>${OYNAT}</span></button></section>`
+    : `<section class="tepe">${MANZARA}<div class="y"><h1>${planlar.length ? 'Hepsini izledin' : 'Ne izlemek istersin?'}</h1><p>${planlar.length ? 'Yeni bir liste seçebilirsin.' : 'Video ya da liste seç, saatini belirle.'}</p><div class="dizi">${G.bagliMi() ? '<button class="d ana" data-sayfa="kesfet">Video seç</button>' : baglanDugme()}</div></div><div class="perde"></div></section>`;
   if (!s.length) return tepe + (D.hata ? hataKutu(D.hata) : '') + '<div class="kart" style="flex:1;display:flex"><div class="bos"><h2>Henüz hatırlatma yok</h2><p class="s">Örneğin 30 videoluk bir İngilizce listesi seç, her akşam 20.00’de sıradaki video hatırlatılsın.</p></div></div>';
   const p = acik.p, n = p.videolar.filter(x => x.izlendi).length;
   return tepe + (D.hata ? hataKutu(D.hata) : '') + `<div class="iki ${D.detay ? 'detay' : ''}"><section class="kart"><div class="bas"><div><h2>Hatırlatmalar</h2></div></div><div class="kay" data-kay="plan">${s.map(({ p: q, d }) => {
     const k = q.videolar.filter(x => x.izlendi).length;
     return `<button class="sat" data-is="plan" data-p="${q.id}" aria-current="${q === p}"><div class="m"><b>${kac(q.ad)}</b><div class="s ${d.vakti ? 'rozet' : ''}">${d.bitti ? 'Tamamlandı' : d.vakti ? 'Şimdi izleme vakti' : d.ertelendi ? `Ertelendi: ${anYaz(d.sonraki)}` : d.sonraki ? hatYaz(q.hat) : 'Hatırlatma saati geçti'}</div><div class="cubuk"><i style="width:${k / q.videolar.length * 100}%"></i></div></div><span class="s">${k}/${q.videolar.length}</span></button>`;
   }).join('')}</div></section><section class="kart"><div class="bas"><button class="d geri" data-is="geri">Geri</button><div><h2 class="tek">${kac(p.ad)}</h2><p class="s">${n} tamamlandı, ${p.videolar.length - n} bekliyor</p></div><button class="d" data-is="gonder" data-p="${p.id}">Orbel’e gönder</button><button class="d" data-is="duzenle" data-p="${p.id}">Düzenle</button></div>
-  <div class="kay" data-kay="pv">${p.videolar.map(x => `<div class="sat ${x.izlendi ? 'izlendi' : ''}"><button class="tikd" data-is="${x.izlendi ? 'geriAl' : 'izledim'}" data-p="${p.id}" data-v="${kac(x.id)}" aria-label="${x.izlendi ? 'İzlenmedi yap' : 'İzledim'}: ${kac(x.ad)}"><span class="tik ${x.izlendi ? 'dolu' : ''}">${TIK}</span></button><div class="kpk">${resim(x.kapak)}${x.sure ? `<i>${sureYaz(x.sure)}</i>` : ''}</div><div class="m"><b>${kac(x.ad)}</b><div class="s tek">${x === P.siradaki(p) ? '<span class="rozet">Sıradaki</span> · ' : ''}${kac(x.kanal)}</div></div></div>`).join('')}</div></section></div>`;
+  <div class="kay" data-kay="pv">${p.videolar.map(x => `<div class="sat ${x.izlendi ? 'izlendi' : ''}"><button class="tikd" data-is="${x.izlendi ? 'geriAl' : 'izledim'}" data-p="${p.id}" data-v="${kac(x.id)}" aria-label="${x.izlendi ? 'İzlenmedi yap' : 'İzledim'}: ${kac(x.ad)}"><span class="tik ${x.izlendi ? 'dolu' : ''}">${TIK}</span></button>${kapakD(x)}<div class="m"><b>${kac(x.ad)}</b><div class="s tek">${x === P.siradaki(p) ? '<span class="rozet">Sıradaki</span> · ' : ''}${kac(x.kanal)}</div></div></div>`).join('')}</div></section></div>`;
 }
 
 /* ---------- Kitaplık ---------- */
 function videoSatir(v) {
   const s = D.secili.has(v.id);
-  return `<button class="sat" data-is="sec" data-v="${kac(v.id)}" aria-pressed="${s}"><span class="tik">${TIK}</span><div class="kpk">${resim(v.kapak)}${v.sure ? `<i>${sureYaz(v.sure)}</i>` : v.canli ? '<i>Canlı</i>' : ''}</div><div class="m"><b>${kac(v.ad)}</b><div class="s tek">${kac(v.kanal)}</div></div></button>`;
+  return `<div class="sat vs">${kapakD(v)}<button class="secd" data-is="sec" data-v="${kac(v.id)}" aria-pressed="${s}"><div class="m"><b>${kac(v.ad)}</b><div class="s tek">${kac(v.kanal)}</div></div><span class="tik">${TIK}</span></button></div>`;
+}
+/* ---------- Keşfet ---------- */
+const KES = [['populer', 'Türkiye’de popüler'], ['abone', 'Aboneliklerim'], ['begeni', 'Beğendiklerim']];
+function kesfetEkrani() {
+  if (!G.bagliMi()) return kitapEkrani();
+  const c = D.kes, kart = v => { const s = D.secili.has(v.id); return `<article class="vk">${kapakD(v)}<button class="secd" data-is="sec" data-v="${kac(v.id)}" aria-pressed="${s}"><div class="m"><b>${kac(v.ad)}</b><div class="s tek">${kac(v.kanal)}</div></div><span class="tik">${TIK}</span></button></article>`; };
+  return `<div class="ara"><input id="ara" type="search" enterkeyhint="search" autocomplete="off" placeholder="YouTube’da ara" aria-label="YouTube’da ara" value="${kac(D.q || '')}"><button class="d ana" data-is="ara">Ara</button></div>
+  <div class="cip" data-kay="cip">${D.kesAd === 'ara' ? `<button class="d" aria-pressed="true">“${kac(D.sonQ)}”</button>` : ''}${KES.map(([k, a]) => `<button class="d" data-is="kes2" data-k="${k}" aria-pressed="${D.kesAd === k}">${a}</button>`).join('')}</div>
+  <div class="kay izg" data-kay="kes" style="padding-bottom:${D.secili.size ? 90 : 8}px">${c?.hata ? hataKutu(c.hata.kod === 'kota' && D.kesAd === 'ara' ? 'arama_kota' : c.hata.kod, c.hata.ayrinti) : ''}<div class="vg">${c ? c.videolar.map(kart).join('') : ''}${!c || c.yukleniyor ? '<div class="vk bk"><div class="kpk"></div></div>'.repeat(c?.videolar.length ? 3 : 9) : ''}</div>
+  ${c && !c.yukleniyor && !c.hata && !c.videolar.length ? `<p class="s" style="padding:30px;text-align:center">${D.kesAd === 'abone' ? 'Aboneliklerinden video gelmedi.' : 'Video bulunamadı.'}</p>` : ''}${c?.sonraki && !c.yukleniyor ? '<div style="padding:16px;text-align:center"><button class="d" data-is="dahaK">Daha fazla göster</button></div>' : ''}</div>`;
+}
+function kesAc(ad) {
+  D.kesAd = ad; D.kes = { videolar: [], atlanan: 0, sonraki: undefined, yukleniyor: false, hata: null, id: ad, q: D.sonQ };
+  sayfaGetir(D.kes, D.kes).then(() => {}); basa('kes');
 }
 function kitapEkrani() {
   if (!G.bagliMi()) return (D.hata || G.suresiDoldu() ? hataKutu(D.hata || 'oturum_bitti') : '') + `<div class="kart" style="flex:1;display:flex"><div class="bos"><h2>YouTube listelerin burada görünecek</h2><p class="s">Orbel yalnızca okuma izni ister; hesabında hiçbir şeyi değiştiremez.</p>${baglanDugme()}</div></div>`;
@@ -121,22 +138,22 @@ function hesapEkrani() {
   return `${D.hata ? hataKutu(D.hata) : G.suresiDoldu() ? hataKutu('oturum_bitti') : ''}<div class="iki hesap" style="grid-template-columns:1fr 1fr"><section class="kart"><div class="kay ic"><h2>${b ? 'Google’a bağlısın' : 'Google bağlantısı'}</h2>
   ${b ? `<p>${D.kanal ? `YouTube kanalı: <b>${kac(D.kanal.ad)}</b>` : D.kanal === null ? 'Bu hesapta YouTube kanalı yok; listeler boş görünebilir.' : 'Kanal bilgisi henüz alınamadı.'}</p><p class="s">İzin saat ${saatYaz(G.bitis())}’e kadar geçerli.</p><div class="dizi"><button class="d" data-is="kes" ${D.mesgul ? 'disabled' : ''}>Bağlantıyı kes</button></div>`
     : `<p class="s">Şifreni yalnızca Google’ın kendi sayfasında yazarsın. Orbel yalnızca okuma izni alır.</p><div class="dizi">${baglanDugme()}<button class="d" data-is="${G.mobilMi() ? 'pencere' : 'yonlendir'}" ${D.mesgul ? 'disabled' : ''}>${G.mobilMi() ? 'Pencereyle dene' : 'Aynı sekmede bağlan'}</button></div>`}
-  <h3>YouTube’un vermediği listeler</h3><ul class="s"><li>İzleme geçmişi ve Daha Sonra İzle başka uygulamalara kapalı. Oradaki bir videoyu bağlantısını yapıştırarak ekleyebilirsin.</li><li>Videoyu bitirdiğin otomatik anlaşılmaz; İzledim’e dokunman gerekir.</li></ul>
+  <h3>YouTube’un vermediği listeler</h3><ul class="s"><li>İzleme geçmişi ve Daha Sonra İzle başka uygulamalara kapalı. Oradaki bir videoyu bağlantısını yapıştırarak ekleyebilirsin.</li><li>YouTube ana sayfandaki kişisel öneriler de verilmiyor. Keşfet’te arama, popüler videolar ve aboneliklerin var.</li><li>Burada sonuna kadar izlediğin video kendiliğinden izlendi olur. YouTube’da izlersen İzledim’e dokun.</li></ul>
   <h3>Hatırlatma nasıl gelir?</h3><p class="s">Sayfa açıkken burada görünür. Kapalıyken de gelmesi için hatırlatmada “Takvime ekle”ye dokun; iPad’in kendi Takvim uygulaması haber verir.</p><p class="s">Kayıtlar yalnızca bu tarayıcıda durur. Safari verilerini silersen ya da siteyi uzun süre açmazsan silinebilir.</p></div></section>
   <section class="kart"><div class="kay ic"><h2>Google Cloud değerleri</h2><p class="s">Orbel Test projesindeki istemcide şu ikisi kayıtlı olmalı.</p>${kod('Authorized JavaScript origins', ORIGIN)}${kod('Authorized redirect URIs', REDIRECT_URI)}<div class="dizi"><a class="d" href="${ISTEMCI_AYAR}" target="_blank" rel="noopener">İstemci ayarını aç</a><a class="d" href="${API_AC}" target="_blank" rel="noopener">YouTube API’yi aç</a></div><p class="s" style="overflow-wrap:anywhere">Client ID: ${CLIENT_ID}</p></div></section></div>`;
 }
 
 /* ---------- çizim ---------- */
-const MENU = [['sira', 'Sıradaki', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'], ['kitap', 'Kitaplık', '<rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>'], ['hesap', 'Hesap', '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.500-5.500 7-5.500s6.200 1.900 7 5.500"/>']];
+const MENU = [['sira', 'Sıradaki', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'], ['kesfet', 'Keşfet', '<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>'], ['kitap', 'Listelerim', '<rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>'], ['hesap', 'Hesap', '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.500-5.500 7-5.500s6.200 1.900 7 5.500"/>']];
 function ciz() {
-  const link = $('#link')?.value, odak = document.activeElement?.id === 'link';
+  const odak = document.activeElement?.id, link = $('#link')?.value; if ($('#ara')) D.q = $('#ara').value;
   const kay = Object.fromEntries([...document.querySelectorAll('[data-kay]')].map(e => [e.dataset.kay, e.scrollTop]));
-  $('#ekran').innerHTML = { sira: siraEkrani, kitap: kitapEkrani, hesap: hesapEkrani }[D.sayfa]();
+  $('#ekran').innerHTML = { sira: siraEkrani, kesfet: kesfetEkrani, kitap: kitapEkrani, hesap: hesapEkrani }[D.sayfa]();
   document.querySelectorAll('[data-kay]').forEach(e => e.scrollTop = kay[e.dataset.kay] || 0);
-  if (link && $('#link')) $('#link').value = link; if (odak) $('#link')?.focus();
+  if (link && $('#link')) $('#link').value = link; if (odak === 'link' || odak === 'ara') { const g = $('#' + odak); g?.focus(); try { g?.setSelectionRange(g.value.length, g.value.length); } catch {} }
   $('#menu').innerHTML = MENU.map(([k, a, s]) => `<button data-sayfa="${k}" ${D.sayfa === k ? 'aria-current="page"' : ''}>${simge(s)}${a}</button>`).join('');
-  const n = D.secili.size; $('#secim').hidden = !n || D.sayfa !== 'kitap';
-  $('#secim').innerHTML = n ? `<b>${n} video</b><button class="d" data-is="temizle">Temizle</button><button class="d" data-is="kur">Burada kur</button><button class="d ana" data-is="gonder">Orbel’e gönder</button>` : '';
+  const n = D.secili.size; $('#secim').hidden = !n || !['kitap', 'kesfet'].includes(D.sayfa);
+  $('#secim').innerHTML = n ? `<b>${n} video</b><button class="d" data-is="temizle">Temizle</button><button class="d" data-is="gonder">Orbel’e gönder</button><button class="d ana" data-is="kur">Hatırlatma kur</button>` : '';
 }
 const basa = k => { const e = document.querySelector(`[data-kay=${k}]`); if (e) e.scrollTop = 0; };
 
@@ -153,15 +170,16 @@ async function yukle() {
   else D.listeHata = hataAl(l.reason);
   ciz();
 }
-const kaynak = (l, s) => l.id === 'begeni' ? Y.begenilen(s) : Y.listeSayfa(l.id, s);
+const kaynak = (l, s) => l.id === 'begeni' ? Y.begenilen(s) : l.id === 'populer' ? Y.populer(s) : l.id === 'abone' ? Y.abonelik(s) : l.id === 'ara' ? Y.ara(l.q, s) : Y.listeSayfa(l.id, s);
+const gorunur = c => D.icerik === c || D.kes === c;
 async function sayfaGetir(c, l) {
-  c.yukleniyor = true; c.hata = null; if (D.icerik === c) ciz();
+  c.yukleniyor = true; c.hata = null; if (gorunur(c)) ciz();
   try {
     const r = await kaynak(l, c.sonraki); const var_ = new Set(c.videolar.map(v => v.id));
     for (const v of r.videolar) if (!var_.has(v.id)) { var_.add(v.id); c.videolar.push(v); }
     c.atlanan += r.atlanan; c.sonraki = r.sonraki;
   } catch (e) { c.hata = hataAl(e); }
-  c.yukleniyor = false; if (D.icerik === c) ciz();
+  c.yukleniyor = false; if (gorunur(c)) ciz();
   return !c.hata;
 }
 function listeAc(l) {
@@ -183,7 +201,7 @@ function sonuc(r) {
   D.mesgul = false;
   if (!r) return ciz();
   if (r.hata) { D.hata = r.hata; if (!planlar.length || D.sayfa !== 'sira') D.sayfa = 'hesap'; return ciz(); }
-  D.hata = null; D.sayfa = 'kitap'; D.detay = false; bildir('Google izni alındı.'); yukle();
+  D.hata = null; D.sayfa = 'kesfet'; D.detay = false; D.kes = null; kesAc('populer'); bildir('Google izni alındı.'); yukle();
 }
 
 /* ---------- pencereler ---------- */
@@ -240,6 +258,40 @@ function erteleAc(p) {
   pAc(`<h2>Ne kadar ertelensin?</h2><div class="dizi">${sec.map(([a, t]) => `<button class="d" style="flex:1 1 40%" data-is="ertelendi" data-p="${p.id}" data-t="${t}">${a}</button>`).join('')}</div><div class="dizi" style="justify-content:flex-end"><button class="d" data-is="kapat">Vazgeç</button></div>`);
 }
 
+/* ---------- oynatıcı ---------- */
+const oy = $('#oynatici'); let ytApi, oynayan = null, oyn = null;
+const videoBul = id => { for (const p of planlar) { const v = p.videolar.find(x => x.id === id); if (v) return v; } return D.secili.get(id) || [D.kes, D.icerik].flatMap(c => c?.videolar || []).find(v => v.id === id) || D.elle.find(v => v.id === id) || null; };
+const planBul = id => planlar.find(p => P.siradaki(p)?.id === id) || planlar.find(p => p.videolar.some(v => v.id === id && !v.izlendi));
+const apiYukle = () => ytApi ??= new Promise((ok, no) => {
+  if (window.YT?.Player) return ok(window.YT);
+  window.onYouTubeIframeAPIReady = () => ok(window.YT);
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { ytApi = null; s.remove(); no(); }; document.head.append(s);
+});
+function oyAlt() {
+  const v = videoBul(oynayan) || {}, p = planBul(oynayan), sec = D.secili.has(oynayan);
+  $('#oyAlt').innerHTML = `<div class="m"><h2>${kac(v.ad || 'Video')}</h2><p class="s">${kac(v.kanal || '')}</p></div><div class="dizi">${p ? `<button class="d ana" data-is="oyIzledim" data-p="${p.id}">İzledim</button>` : v.id && !planlar.some(q => q.videolar.includes(v)) ? `<button class="d ana" data-is="oySec">${sec ? 'Seçimi kaldır' : 'Seç'}</button>` : ''}<a class="d" href="https://www.youtube.com/watch?v=${encodeURIComponent(oynayan)}" target="_blank" rel="noopener">YouTube’da aç</a><button class="d" data-is="oyKapat">Kapat</button></div>`;
+}
+function oynat(id) {
+  if (!/^[\w-]{11}$/.test(id)) return;
+  oyDur(); oynayan = id;
+  oy.innerHTML = '<div class="film"><div id="film"></div></div><div id="oyAlt"></div>'; oyAlt();
+  if (!oy.open) oy.showModal();
+  apiYukle().then(YT => {
+    if (oynayan !== id || !oy.open) return;
+    oyn = new YT.Player('film', { host: 'https://www.youtube-nocookie.com', videoId: id, width: '100%', height: '100%', playerVars: { playsinline: 1, autoplay: 1, rel: 0, hl: 'tr', origin: location.origin },
+      events: { onStateChange: e => { if (e.data === 0) filmBitti(id); }, onError: () => filmYok() } });
+  }, filmYok);
+}
+function filmYok() { const f = oy.querySelector('.film'); if (f) f.innerHTML = '<p>Bu video burada oynatılamıyor. “YouTube’da aç”a dokun.</p>'; }
+function filmBitti(id) { const p = planBul(id); if (p && oynayan === id) oyIzledi(p); }
+function oyIzledi(p) {
+  P.isaretle(p, oynayan, true, Date.now()); yaz(); ciz(); const s = P.siradaki(p);
+  oyDur(); oy.querySelector('.film').innerHTML = `<p>${s ? `Sıradaki: ${kac(s.ad)}` : 'Liste tamamlandı.'}</p>`;
+  $('#oyAlt').innerHTML = `<div class="m"><h2>İzlendi</h2><p class="s">${kac(p.ad)}: ${p.videolar.filter(v => v.izlendi).length}/${p.videolar.length}</p></div><div class="dizi">${s ? `<button class="d" data-is="oynat" data-v="${kac(s.id)}">Sıradakini izle</button>` : ''}<button class="d ana" data-is="oyKapat">Kapat</button></div>`;
+}
+function oyDur() { try { oyn?.destroy(); } catch {} oyn = null; }
+oy.addEventListener('close', () => { oyDur(); oynayan = null; oy.innerHTML = ''; ciz(); if (/^#izle=/.test(location.hash)) history.replaceState(null, '', location.pathname); });
+
 /* ---------- olaylar ---------- */
 const pl = e => planlar.find(p => p.id === e.dataset.p);
 // Orbel (Claude sayfası) dış siteye bağlanamadığı için seçim panoyla taşınır.
@@ -252,9 +304,13 @@ function gonder(p) {
   try { navigator.clipboard.writeText(m).then(tamam, elle); } catch { elle(); }
 }
 const IS = {
+  oynat: e => oynat(e.dataset.v), oyKapat: () => oy.close(), oyIzledim: e => oyIzledi(pl(e)),
+  oySec() { const v = videoBul(oynayan); if (!v) return; if (!D.secili.delete(v.id)) D.secili.set(v.id, v); oyAlt(); ciz(); },
+  kes2: e => kesAc(e.dataset.k), dahaK: () => sayfaGetir(D.kes, D.kes),
+  ara() { const q = $('#ara').value.trim(); if (!q) return; const c = Y.baglantiCoz(q); $('#ara').blur(); if (c?.video && q.length > 11) return oynat(c.video); D.sonQ = q; kesAc('ara'); },
   gonder: e => gonder(e.dataset.p && pl(e)),
   baglan: () => baglan(G.mobilMi() ? 'yon' : 'pencere'), yonlendir: () => baglan('yon'), pencere: () => baglan('pencere'), tazele: yukle,
-  async kes() { D.mesgul = true; ciz(); const r = await G.baglantiyiKes(); Object.assign(D, { mesgul: false, hata: null, kanal: undefined, listeler: null, listeHata: null, acik: null, icerik: null, elle: [] }); D.secili.clear(); ciz(); bildir(r.dogrulandi ? 'Bağlantı kesildi, Google’daki izin kaldırıldı.' : 'Bu cihazda çıkış yapıldı. Google’daki izin kaldırılamadı; Google hesabındaki bağlantılardan kaldırabilirsin.'); },
+  async kes() { D.mesgul = true; ciz(); const r = await G.baglantiyiKes(); Object.assign(D, { mesgul: false, hata: null, kanal: undefined, listeler: null, listeHata: null, acik: null, icerik: null, elle: [], kes: null, q: '' }); D.secili.clear(); ciz(); bildir(r.dogrulandi ? 'Bağlantı kesildi, Google’daki izin kaldırıldı.' : 'Bu cihazda çıkış yapıldı. Google’daki izin kaldırılamadı; Google hesabındaki bağlantılardan kaldırabilirsin.'); },
   geri() { D.detay = false; ciz(); },
   plan(e) { D.acikPlan = e.dataset.p; D.detay = true; ciz(); basa('pv'); },
   izledim(e) { const p = pl(e); P.isaretle(p, e.dataset.v, true, Date.now()); yaz(); ciz(); const s = P.siradaki(p); bildir(s ? `Sıradaki: ${s.ad}` : 'Liste tamamlandı. Takvime eklediysen oradaki hatırlatmayı silebilirsin.'); },
@@ -268,7 +324,7 @@ const IS = {
   sil() { pAc(`<h2>“${kac(form.plan.ad)}” silinsin mi?</h2><p>İzleme ilerlemen de silinir. Takvime eklediysen oradan ayrıca silmen gerekir.</p><div class="dizi" style="justify-content:flex-end"><button class="d" data-is="kapat">Vazgeç</button><button class="d ana" data-is="silOnay">Sil</button></div>`); },
   silOnay() { planlar = planlar.filter(p => p !== form.plan); D.acikPlan = null; D.detay = false; yaz(); pen.close(); ciz(); },
   ac(e) { const id = e.dataset.l; listeAc(id === 'begeni' ? { id, ad: 'Beğendiğim videolar' } : id === 'elle' ? { id, ad: 'Bağlantıyla eklenenler' } : D.listeler.find(l => l.id === id)); },
-  sec(e) { const v = D.icerik.videolar.find(x => x.id === e.dataset.v); if (!D.secili.delete(v.id)) D.secili.set(v.id, v); ciz(); },
+  sec(e) { const v = videoBul(e.dataset.v); if (!D.secili.delete(v.id)) D.secili.set(v.id, v); ciz(); },
   daha: () => sayfaGetir(D.icerik, D.acik),
   async hepsi() {
     const c = D.icerik, l = D.acik;
@@ -290,10 +346,10 @@ const IS = {
 };
 document.addEventListener('click', o => {
   const e = o.target.closest('[data-is],[data-sayfa]'); if (!e) return;
-  if (e.dataset.sayfa) { D.sayfa = e.dataset.sayfa; D.detay = false; if (D.sayfa === 'sira') D.acikPlan = null; return ciz(); }
+  if (e.dataset.sayfa) { D.sayfa = e.dataset.sayfa; D.detay = false; if (D.sayfa === 'sira') D.acikPlan = null; if (D.sayfa === 'kesfet' && !D.kes && G.bagliMi()) return kesAc('populer'); return ciz(); }
   IS[e.dataset.is]?.(e);
 });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'link') IS.linkEkle(); });
+document.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.isComposing) return; if (e.target.id === 'link') IS.linkEkle(); if (e.target.id === 'ara') IS.ara(); });
 
 /* ---------- açılış ---------- */
 function planBaglantisi() { const m = /^#plan=(\w+)$/.exec(location.hash); if (m && planlar.some(p => p.id === m[1])) { D.acikPlan = m[1]; D.sayfa = 'sira'; } }
@@ -301,6 +357,9 @@ const donus = G.donusuIsle();
 planBaglantisi();
 if (donus) sonuc(donus); else { ciz(); yukle(); }
 G.gisYukle().catch(() => {});
+// Orbel’deki “İzle” buraya #izle=VIDEO ile gelir; oynatmak için Google girişi gerekmez.
+const izleBag = () => { const m = /^#izle=([\w-]{11})$/.exec(location.hash); if (m) oynat(m[1]); };
+izleBag(); addEventListener('hashchange', izleBag);
 addEventListener('pageshow', e => { if (e.persisted) { const r = G.donusuIsle(); D.mesgul = false; r ? sonuc(r) : ciz(); } });
 addEventListener('hashchange', () => { planBaglantisi(); ciz(); });
 // Vakti gelen hatırlatmayı sayfa açıkken göster.
@@ -309,6 +368,6 @@ function bak() {
   const v = siraliPlanlar().filter(x => x.d.vakti), yeni = v.find(x => !bilinen.has(x.p.id)), b = G.bagliMi();
   const degisti = yeni || v.length !== bilinen.size || b !== bagliydi; bilinen = new Set(v.map(x => x.p.id)); bagliydi = b;
   if (yeni) { bildir(`İzleme vakti: ${P.siradaki(yeni.p).ad}`); if (!pen.open && D.sayfa === 'sira') D.acikPlan = yeni.p.id; }
-  if (degisti && !pen.open) ciz();
+  if (degisti && !pen.open && !oy.open) ciz();
 }
 setInterval(bak, 10e3); document.addEventListener('visibilitychange', () => { if (!document.hidden) bak(); });

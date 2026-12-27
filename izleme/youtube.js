@@ -28,7 +28,7 @@ export function sureOku(iso) {
 }
 const video = v => ({
   id: v.id, ad: v.snippet.title, kanal: v.snippet.channelTitle, kapak: kapak(v.snippet.thumbnails),
-  sure: sureOku(v.contentDetails?.duration), canli: v.snippet.liveBroadcastContent === 'live',
+  sure: sureOku(v.contentDetails?.duration), canli: v.snippet.liveBroadcastContent === 'live', an: v.snippet.publishedAt || '',
 });
 
 export async function kanalim() {
@@ -64,6 +64,28 @@ export async function listeSayfa(id, sayfa) {
 export async function begenilen(sayfa) {
   const r = await iste('videos', { part: 'snippet,contentDetails', myRating: 'like', maxResults: 50, ...(sayfa && { pageToken: sayfa }) });
   return { videolar: (r.items || []).map(video), atlanan: 0, sonraki: r.nextPageToken };
+}
+
+// Arama: günlük ayrı ve düşük bir sınırı var, bu yüzden yalnızca kullanıcı isteyince çağrılır.
+export async function ara(q, sayfa) {
+  const r = await iste('search', { part: 'id', type: 'video', videoEmbeddable: 'true', regionCode: 'TR', maxResults: 24, q, ...(sayfa && { pageToken: sayfa }) });
+  const idler = (r.items || []).map(x => x.id?.videoId).filter(Boolean), bul = new Map((await videolar(idler)).map(v => [v.id, v]));
+  return { videolar: idler.map(i => bul.get(i)).filter(Boolean), atlanan: 0, sonraki: r.nextPageToken };
+}
+export async function populer(sayfa) {
+  const r = await iste('videos', { part: 'snippet,contentDetails', chart: 'mostPopular', regionCode: 'TR', maxResults: 24, ...(sayfa && { pageToken: sayfa }) });
+  return { videolar: (r.items || []).map(video), atlanan: 0, sonraki: r.nextPageToken };
+}
+// Abone olunan kanalların son videoları: her kanalın "yüklenenler" listesi UC… yerine UU… ile başlar.
+export async function abonelik(sayfa) {
+  const r = await iste('subscriptions', { part: 'snippet', mine: 'true', order: 'relevance', maxResults: 15, ...(sayfa && { pageToken: sayfa }) });
+  const kanal = (r.items || []).map(x => x.snippet.resourceId?.channelId).filter(k => /^UC/.test(k || ''));
+  const son = await Promise.allSettled(kanal.map(k => iste('playlistItems', { part: 'contentDetails', playlistId: 'UU' + k.slice(2), maxResults: 4 })));
+  const hata = son.find(x => x.status === 'rejected' && ['oturum_bitti', 'kota', 'ag'].includes(x.reason.kod));
+  if (hata) throw hata.reason;
+  const idler = [...new Set(son.flatMap(x => x.status === 'fulfilled' ? (x.value.items || []).map(i => i.contentDetails.videoId) : []))];
+  const v = []; for (let i = 0; i < idler.length; i += 50) v.push(...await videolar(idler.slice(i, i + 50)));
+  return { videolar: v.sort((a, b) => a.an < b.an ? 1 : -1), atlanan: 0, sonraki: r.nextPageToken };
 }
 
 export function baglantiCoz(metin) {
