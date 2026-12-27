@@ -55,7 +55,7 @@ dialog{border:0;border-radius:28px;padding:0;width:min(520px,calc(100% - 32px));
 .gun{display:flex;gap:6px}.gun button{flex:1;height:44px;border-radius:14px;background:var(--ic);font-size:15px}.gun [aria-pressed=true]{background:var(--dugme);color:var(--dugme-yazi);font-weight:600}
 .geri{display:none}
 @media(max-height:1100px) and (min-width:761px){.tepe{height:260px}.perde{width:min(38%,350px)}}
-@media(max-width:760px){body{padding-left:calc(env(safe-area-inset-left) + 14px);padding-right:calc(env(safe-area-inset-right) + 14px);padding-top:calc(env(safe-area-inset-top) + 12px);gap:12px}main{gap:12px}
+@media(max-width:760px){#secim{padding:8px 8px 8px 16px;gap:6px}#secim .d{padding:0 12px;font-size:15px}#secim [data-is=temizle]{display:none}body{padding-left:calc(env(safe-area-inset-left) + 14px);padding-right:calc(env(safe-area-inset-right) + 14px);padding-top:calc(env(safe-area-inset-top) + 12px);gap:12px}main{gap:12px}
 .tepe{height:auto;min-height:260px;padding:20px;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:14px}.tepe .y{flex:none}.tepe h1{font-size:23px}.perde{width:62%;align-self:center}.tepe .d{padding:0 15px;font-size:15px}
 .iki{display:flex;flex-direction:column}.iki>.kart{flex:1;min-height:0}.iki.detay>:first-child,.iki:not(.detay)>:last-child{display:none}.geri{display:inline-flex}.bas{padding:14px 16px 10px;flex-wrap:wrap}.sat{padding:10px 16px}.kpk{width:96px}
 .hesap{display:block;overflow-y:auto}.hesap>.kart{display:block;margin-bottom:12px}.iki.hesap>:last-child{display:block}}
