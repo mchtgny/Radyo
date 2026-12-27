@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Orbel</title><meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="simge/180.png"><link rel="icon" type="image/png" href="simge/192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Orbel"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ECE8F8">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:28px;background:#ECE8F8;color:#262240;font:18px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+main{width:min(480px,100%);display:grid;gap:18px}img{width:88px;height:88px;border-radius:20px;box-shadow:0 10px 28px rgba(84,71,154,.3)}h1{margin:6px 0 0;font-size:32px;line-height:1.15;letter-spacing:-.025em}p{margin:0;color:#5C5874}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:a}li{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:center;counter-increment:a}li::before{content:counter(a);width:38px;height:38px;border-radius:50%;background:#fff;color:#54479A;font-weight:700;display:grid;place-items:center}
+button{min-height:56px;border:0;border-radius:28px;background:#54479A;color:#fff;font-family:inherit;font-size:19px;font-weight:600;padding:0 24px;cursor:pointer}button:focus-visible{outline:3px solid #262240;outline-offset:3px}.h{color:#A3261E}.h:empty{display:none}.c{height:10px;border-radius:5px;background:#fff;overflow:hidden}.c i{display:block;height:100%;width:4%;background:#54479A;transition:width .3s}
+</style></head><body><main><img src="simge/180.png" alt=""><h1 id="b">Orbel</h1><section id="kur" hidden><ol><li><span>Üstteki <b>Paylaş</b> düğmesine dokun (yukarı oklu kare).</span></li><li><span><b>Ana Ekrana Ekle</b>’yi seç. Görmüyorsan “Daha Fazla”ya bak.</span></li><li><span><b>Ekle</b> de, ana ekrandaki Orbel simgesine dokun.</span></li></ol></section>
+<section id="sec" hidden style="display:grid;gap:18px"><p id="a">Yedek dosyanı bir kez seç. Uygulama onunla açılır, kayıtların da gelir.</p><p class="h" id="h" role="alert"></p><button id="s" type="button">Yedek dosyasını seç</button></section>
+<section id="yuk" hidden><p style="margin-bottom:14px">Uygulama iniyor, sayfayı kapatma.</p><div class="c"><i id="i"></i></div></section></main>
+<script>window.ORBEL_KABUK=true</script><script src="kilit.js"></script>
+<script>
+(async()=>{const $=i=>document.getElementById(i),goster=k=>['kur','sec','yuk'].forEach(x=>$(x).hidden=x!==k),K=OrbelKilit;
+const tekbas=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,mobil=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const hata=e=>{goster('sec');$('b').textContent='Orbel';$('h').textContent=e.message==='anahtar'?'Bu dosyadaki anahtar uymuyor. Sana son gönderilen yedeği seç.':e.message==='yedek'?'Bu bir Orbel yedeği değil.':e.message==='ag'||e instanceof TypeError?'İndirilemedi. İnternetini kontrol edip yeniden dene.':'Kurulamadı: '+(e.message||e.name)};
+/* işçi, uygulamayı sunabilir hale gelmeden sayfa yenilenmez */
+const isci=async()=>{await navigator.serviceWorker.register('isci.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(r=>{navigator.serviceWorker.addEventListener('controllerchange',r,{once:true});setTimeout(r,3000)})};
+const kayitlar=j=>new Promise((ok,no)=>{const r=indexedDB.open('orbel',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kayit');r.result.createObjectStore('dosya')};r.onerror=()=>no(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction(['kayit','dosya'],'readwrite');for(const[y,v]of Object.entries(j.kayit||{}))if(/^[a-z]+\/[\w.:@-]+$/i.test(y)&&v&&typeof v==='object')t.objectStore('kayit').put(v,y);for(const x of j.dosya||[])t.objectStore('dosya').put({blob:new Blob([Uint8Array.from(atob(x.veri),c=>c.charCodeAt(0))],{type:x.tur}),tur:x.tur},x.id);t.oncomplete=()=>{d.close();ok()};t.onerror=t.onabort=()=>{d.close();no(t.error)}}});
+const kur=async(a,j)=>{goster('yuk');$('b').textContent='Orbel kuruluyor';await isci();await K.kur(a,x=>$('i').style.width=Math.max(4,x*100)+'%');if(j){await kayitlar(j);if(typeof j.ayar==='string')try{localStorage.setItem('takip-defteri-pref',j.ayar)}catch{}}await K.sakla(a);navigator.storage?.persist?.().catch(()=>{});location.replace('./')};
+if(mobil&&!tekbas){$('b').textContent='Orbel’i tabletine kur';goster('kur');return}
+if(!('serviceWorker'in navigator)||!self.indexedDB||!self.caches){goster('sec');$('s').hidden=true;$('a').hidden=true;$('h').textContent='Bu tarayıcı uygulamayı saklayamıyor. Gizli Tarama açıksa kapat.';return}
+goster('sec');
+$('s').onclick=()=>{const f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.hidden=true;document.body.append(f);f.onchange=async()=>{const x=f.files[0];f.remove();if(!x)return;$('h').textContent='';try{let j;try{j=JSON.parse(await x.text())}catch{throw Error('yedek')}if(j?.uygulama!=='orbel')throw Error('yedek');if(!j.anahtar)throw Error('anahtar');await kur(j.anahtar,j)}catch(e){hata(e)}};f.click()};
+/* anahtar cihazdaysa ama kopya silinmişse kendisi yeniden kurar */
+try{const a=await K.anahtar();if(a)await kur(a)}catch(e){hata(e)}
+})();
+</script></body></html>

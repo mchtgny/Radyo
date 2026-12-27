@@ -1,0 +1,24 @@
+/* Uygulama, cihazda çözülmüş kopyasından açılır; internet gerekmez. Kopya yoksa kurulum sayfası gelir. */
+const KOK = new URL('./', self.location).href, DURUM = 'orbel-durum', KABUK = ['', 'kilit.js', 'manifest.webmanifest', 'simge/180.png', 'simge/192.png'];
+self.addEventListener('install', e => e.waitUntil(caches.open(DURUM).then(c => c.addAll(KABUK.map(u => new Request(KOK + u, { cache: 'no-cache' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+const app = async () => { const r = await (await caches.open(DURUM)).match(KOK + 'surum'); if (!r) return null; const a = 'orbel-app-' + await r.text(); return await caches.has(a) ? caches.open(a) : null; };
+const dosya = id => new Promise((ok, no) => { const r = indexedDB.open('orbel', 1); r.onupgradeneeded = () => { r.result.createObjectStore('kayit'); r.result.createObjectStore('dosya'); }; r.onerror = () => no(r.error); r.onsuccess = () => { const d = r.result, q = d.transaction('dosya').objectStore('dosya').get(id); q.onsuccess = () => { d.close(); ok(q.result); }; q.onerror = () => { d.close(); no(q.error); }; }; });
+async function blob(req, id) {
+  const k = await dosya(id).catch(() => null); if (!k) return new Response('', { status: 404 });
+  const n = k.blob.size, m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || ''), H = { 'Content-Type': k.tur, 'Accept-Ranges': 'bytes', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "sandbox" };
+  if (!m || (!m[1] && !m[2])) return new Response(k.blob, { headers: { ...H, 'Content-Length': String(n) } });
+  const a = m[1] ? +m[1] : Math.max(0, n - +m[2]), b = m[1] && m[2] ? Math.min(+m[2], n - 1) : n - 1;
+  if (a > b) return new Response('', { status: 416, headers: { 'Content-Range': 'bytes */' + n } });
+  return new Response(k.blob.slice(a, b + 1, k.tur), { status: 206, headers: { ...H, 'Content-Range': `bytes ${a}-${b}/${n}`, 'Content-Length': String(b - a + 1) } });
+}
+const agOnce = (q, ad) => fetch(q).then(async r => { if (r.ok) (await caches.open(ad)).put(ad === DURUM ? KOK : q.url, r.clone()); return r; }).catch(async () => (await (await caches.open(ad)).match(ad === DURUM ? KOK : q.url)) || Response.error());
+self.addEventListener('fetch', e => {
+  const q = e.request, u = new URL(q.url), y = u.origin + u.pathname; if (q.method !== 'GET') return;
+  if (u.origin === location.origin && u.pathname.startsWith('/_blob/')) return e.respondWith(blob(q, decodeURIComponent(u.pathname.slice(7))));
+  if (u.origin === location.origin && u.pathname.endsWith('/namaz/vakit.json')) return e.respondWith(agOnce(q, 'orbel-dis'));
+  if (/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) return e.respondWith(caches.open('orbel-dis').then(async c => { const v = await c.match(q); if (v) return v; const r = await fetch(q); if (r.ok || r.type === 'opaque') c.put(q, r.clone()); return r; }));
+  if (!y.startsWith(KOK) || /\/(paket\.json|isci\.js)$|\/p\/[^/]+$/.test(y)) return;
+  if (q.mode === 'navigate') return e.respondWith(app().then(async c => (c && await c.match(KOK + 'uygulama.html')) || agOnce(q, DURUM)));
+  e.respondWith(app().then(async c => (c && await c.match(y)) || (await (await caches.open(DURUM)).match(y)) || fetch(q)));
+});
