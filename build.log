@@ -1,0 +1,28 @@
+Test Case '-[TakipTestleri.PlanTestleri testAralik]' started.
+Test Case '-[TakipTestleri.PlanTestleri testAralik]' passed (0.009 seconds).
+Test Case '-[TakipTestleri.PlanTestleri testBozukSaatVeGun]' started.
+Test Case '-[TakipTestleri.PlanTestleri testBozukSaatVeGun]' passed (0.002 seconds).
+Test Case '-[TakipTestleri.PlanTestleri testEnYakinAltmisBildirim]' started.
+Test Case '-[TakipTestleri.PlanTestleri testEnYakinAltmisBildirim]' passed (0.003 seconds).
+Test Case '-[TakipTestleri.PlanTestleri testGecmisSaatYarinaKurulur]' started.
+Test Case '-[TakipTestleri.PlanTestleri testGecmisSaatYarinaKurulur]' passed (0.001 seconds).
+Test Case '-[TakipTestleri.PlanTestleri testGecmisTamZamanKurulmaz]' started.
+Test Case '-[TakipTestleri.PlanTestleri testGecmisTamZamanKurulmaz]' passed (0.001 seconds).
+Test Case '-[TakipTestleri.PlanTestleri testHerTurunSimgesi]' started.
+Test Case '-[TakipTestleri.PlanTestleri testHerTurunSimgesi]' passed (2.508 seconds).
+Test Case '-[TakipTestleri.PlanTestleri testKimlikHepAyni]' started.
+Test Case '-[TakipTestleri.PlanTestleri testKimlikHepAyni]' passed (0.007 seconds).
+Test Case '-[TakipTestleri.PlanTestleri testSayfaninYolladigiOkunur]' started.
+Test Case '-[TakipTestleri.PlanTestleri testSayfaninYolladigiOkunur]' passed (0.012 seconds).
+Test Case '-[TakipTestleri.PlanTestleri testYedekBildirim]' started.
+Test Case '-[TakipTestleri.PlanTestleri testYedekBildirim]' passed (0.002 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 2.543 (2.559) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 2.543 (2.561) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 2.543 (2.577) seconds
+Test Case '-[TakipEkranTestleri.KabukTestleri testKabuk]' started.
+KABUKSONUC KABUK guvenli tamam, mikrofon tamam, depo tamam, ek tamam, silme tamam, kayit tamam, disari tamam, vakit tamam, ses indi tamam, ses dosyasi tamam, ses caliyor 5.5 tamam, olmayan ses tamam
+Test Case '-[TakipEkranTestleri.KabukTestleri testKabuk]' passed (80.167 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 80.167 (80.190) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 80.167 (80.191) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 80.167 (80.194) seconds
+** TEST SUCCEEDED **

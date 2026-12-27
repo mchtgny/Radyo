@@ -1,0 +1,40 @@
+    t =    33.98s Waiting 90.0s for StaticText (First Match) to exist
+    t =    35.00s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    35.00s         Checking existence of `StaticText (First Match)`
+    t =    52.35s         Capturing element debug description
+    t =    53.11s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    53.11s         Checking existence of `StaticText (First Match)`
+    t =    63.17s         Capturing element debug description
+    t =    63.99s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    64.00s         Checking existence of `StaticText (First Match)`
+    t =    65.13s         Capturing element debug description
+    t =    65.98s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    65.99s         Checking existence of `StaticText (First Match)`
+    t =    67.73s         Capturing element debug description
+    t =    68.03s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    68.03s         Checking existence of `StaticText (First Match)`
+    t =    70.02s         Capturing element debug description
+    t =    71.04s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    71.04s         Checking existence of `StaticText (First Match)`
+    t =    73.09s Find the StaticText (First Match)
+KABUKSONUC KABUK guvenli tamam, mikrofon tamam, depo tamam, ek tamam, silme tamam, kayit tamam, disari tamam, vakit tamam, ses indi tamam, ses dosyasi tamam, ses caliyor 5.5 tamam, olmayan ses tamam
+    t =    74.46s Find the "KABUK guvenli tamam, mikrofon tamam, depo tamam, ek tamam, silme tamam, kayit tamam, disari tamam, vakit tamam, ses indi tamam, ses dosyasi tamam, ses caliyor 5.5 tamam, olmayan ses tamam" StaticText
+    t =    76.48s Added attachment named 'Screenshot of main screen (ID 1).png'
+    t =    76.48s Tear Down
+Test Case '-[TakipEkranTestleri.KabukTestleri testKabuk]' passed (80.167 seconds).
+Test Suite 'KabukTestleri' passed at 2026-12-27 09:55:35.438.
+	 Executed 1 test, with 0 failures (0 unexpected) in 80.167 (80.190) seconds
+Test Suite 'TakipEkranTestleri.xctest' passed at 2026-12-27 09:55:35.439.
+	 Executed 1 test, with 0 failures (0 unexpected) in 80.167 (80.191) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 09:55:35.440.
+	 Executed 1 test, with 0 failures (0 unexpected) in 80.167 (80.194) seconds
+2026-12-27 09:56:01.275 xcodebuild[2425:10760] [MT] IDETestOperationsObserverDebug: 412.314 elapsed -- Testing started completed.
+2026-12-27 09:56:01.796 xcodebuild[2425:10760] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 09:56:01.796 xcodebuild[2425:10760] [MT] IDETestOperationsObserverDebug: 412.790 sec, +412.790 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Radyo/Radyo/takip-ios/build/sonuc.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

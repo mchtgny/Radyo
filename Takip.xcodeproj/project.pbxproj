@@ -1,0 +1,665 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00992C44291217524888A681 /* PlanTestleri.swift in Sources */ = {isa = PBXBuildFile; fileRef = B23069FD12958E6383C128B2 /* PlanTestleri.swift */; };
+		0538E82C1A290AB5FA863822 /* TakipParca.swift in Sources */ = {isa = PBXBuildFile; fileRef = E35EBF96A744966A839826F1 /* TakipParca.swift */; };
+		0BA8D34F6CC9A5CB84873352 /* Sunucu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1594188FCAE3967EFD548C /* Sunucu.swift */; };
+		0C93D06F554A5E8CB2D8A077 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7D1A03590DAE26E2B10D6AE8 /* Assets.xcassets */; };
+		270DEC5BABF1A9E837C19596 /* AlarmBilgisi.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AE289B701BC0145244755D4 /* AlarmBilgisi.swift */; };
+		3C591C0F5EA85E08F570D195 /* Plan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A34A7FD110979E0797D5CE /* Plan.swift */; };
+		663A22E52ABFA86EA339BADC /* AlarmBilgisi.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AE289B701BC0145244755D4 /* AlarmBilgisi.swift */; };
+		6CD3304AD14E21DACDD627B7 /* KilitEkraniTestleri.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C26C0A7CBFBF37BCD73043C /* KilitEkraniTestleri.swift */; };
+		6EEE89A1F996FF2E76CF79D8 /* TakipParca.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AD269C5F1DBA1B8F5AD81CE7 /* TakipParca.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		98C5BEC5EADAFE5967B9985D /* Sesler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58D04EB7BBF5CB43B23F4968 /* Sesler.swift */; };
+		99525A5DECEEC33E1BE88E47 /* KabukTestleri.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ACB131F65DA5E570E0B3D3A /* KabukTestleri.swift */; };
+		A03D2E3B86954C137D2B469F /* Kurucu.swift in Sources */ = {isa = PBXBuildFile; fileRef = F74211B1C574C995692FC591 /* Kurucu.swift */; };
+		A6A244F2A407D9E8D8803AC0 /* www in Resources */ = {isa = PBXBuildFile; fileRef = 0FA5A95C35CF75FA18627E02 /* www */; };
+		ADE81A89EE8AE5D0F95646E0 /* WebEkrani.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E7518F98AA01412E0FDC774 /* WebEkrani.swift */; };
+		BDBD43BAACB29CC7264F1B3E /* TakipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3E9C4552AE1C6AD8ACA7C70 /* TakipApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		01FA8E849F9E36F996FE4C1F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6D3706CC151F4CBACFCFBFA6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2C4561509DDA1510B44552CF;
+			remoteInfo = Takip;
+		};
+		06254F6A348EA685152DC7C9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6D3706CC151F4CBACFCFBFA6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2C4561509DDA1510B44552CF;
+			remoteInfo = Takip;
+		};
+		8F9B8AD0C3A55CDD6A081152 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6D3706CC151F4CBACFCFBFA6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EEF9C1A89C23B42690403C54;
+			remoteInfo = TakipParca;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		1FCDB7B6EFB71355B6727B92 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6EEE89A1F996FF2E76CF79D8 /* TakipParca.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0AE289B701BC0145244755D4 /* AlarmBilgisi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmBilgisi.swift; sourceTree = "<group>"; };
+		0FA5A95C35CF75FA18627E02 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; name = www; path = Uygulama/www; sourceTree = SOURCE_ROOT; };
+		23A34A7FD110979E0797D5CE /* Plan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Plan.swift; sourceTree = "<group>"; };
+		2C26C0A7CBFBF37BCD73043C /* KilitEkraniTestleri.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KilitEkraniTestleri.swift; sourceTree = "<group>"; };
+		2E7518F98AA01412E0FDC774 /* WebEkrani.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebEkrani.swift; sourceTree = "<group>"; };
+		41699F016526B65ADA6BEDC0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		4B1594188FCAE3967EFD548C /* Sunucu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sunucu.swift; sourceTree = "<group>"; };
+		58D04EB7BBF5CB43B23F4968 /* Sesler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sesler.swift; sourceTree = "<group>"; };
+		7ACB131F65DA5E570E0B3D3A /* KabukTestleri.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KabukTestleri.swift; sourceTree = "<group>"; };
+		7D1A03590DAE26E2B10D6AE8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		96CCE30C375358983E16AEC9 /* Takip.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Takip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9A7C746685C40FE0F68CC145 /* TakipTestleri.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TakipTestleri.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AD269C5F1DBA1B8F5AD81CE7 /* TakipParca.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TakipParca.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B16C97325CC5B56AD8A137D7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B1928BC4AA801BC3904E3BFB /* TakipEkranTestleri.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TakipEkranTestleri.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B23069FD12958E6383C128B2 /* PlanTestleri.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanTestleri.swift; sourceTree = "<group>"; };
+		C3E9C4552AE1C6AD8ACA7C70 /* TakipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TakipApp.swift; sourceTree = "<group>"; };
+		E35EBF96A744966A839826F1 /* TakipParca.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TakipParca.swift; sourceTree = "<group>"; };
+		F74211B1C574C995692FC591 /* Kurucu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Kurucu.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		07CD65A532E88495F56FC9A9 /* Testler */ = {
+			isa = PBXGroup;
+			children = (
+				B23069FD12958E6383C128B2 /* PlanTestleri.swift */,
+			);
+			path = Testler;
+			sourceTree = "<group>";
+		};
+		26FB3BACE8E9E04674D46AC7 = {
+			isa = PBXGroup;
+			children = (
+				0FA5A95C35CF75FA18627E02 /* www */,
+				9BF5C8230109512404B06C7F /* EkranTestleri */,
+				F7E1D544514DD8B8AFC74472 /* Ortak */,
+				30CDCD86A7EA5D612758F699 /* Parca */,
+				07CD65A532E88495F56FC9A9 /* Testler */,
+				2D8554E1FCCFE328579FE26F /* Uygulama */,
+				8F3A6C476976CD375FC1DC74 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2D8554E1FCCFE328579FE26F /* Uygulama */ = {
+			isa = PBXGroup;
+			children = (
+				7D1A03590DAE26E2B10D6AE8 /* Assets.xcassets */,
+				B16C97325CC5B56AD8A137D7 /* Info.plist */,
+				F74211B1C574C995692FC591 /* Kurucu.swift */,
+				23A34A7FD110979E0797D5CE /* Plan.swift */,
+				58D04EB7BBF5CB43B23F4968 /* Sesler.swift */,
+				4B1594188FCAE3967EFD548C /* Sunucu.swift */,
+				C3E9C4552AE1C6AD8ACA7C70 /* TakipApp.swift */,
+				2E7518F98AA01412E0FDC774 /* WebEkrani.swift */,
+			);
+			path = Uygulama;
+			sourceTree = "<group>";
+		};
+		30CDCD86A7EA5D612758F699 /* Parca */ = {
+			isa = PBXGroup;
+			children = (
+				41699F016526B65ADA6BEDC0 /* Info.plist */,
+				E35EBF96A744966A839826F1 /* TakipParca.swift */,
+			);
+			path = Parca;
+			sourceTree = "<group>";
+		};
+		8F3A6C476976CD375FC1DC74 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				96CCE30C375358983E16AEC9 /* Takip.app */,
+				B1928BC4AA801BC3904E3BFB /* TakipEkranTestleri.xctest */,
+				AD269C5F1DBA1B8F5AD81CE7 /* TakipParca.appex */,
+				9A7C746685C40FE0F68CC145 /* TakipTestleri.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9BF5C8230109512404B06C7F /* EkranTestleri */ = {
+			isa = PBXGroup;
+			children = (
+				7ACB131F65DA5E570E0B3D3A /* KabukTestleri.swift */,
+				2C26C0A7CBFBF37BCD73043C /* KilitEkraniTestleri.swift */,
+			);
+			path = EkranTestleri;
+			sourceTree = "<group>";
+		};
+		F7E1D544514DD8B8AFC74472 /* Ortak */ = {
+			isa = PBXGroup;
+			children = (
+				0AE289B701BC0145244755D4 /* AlarmBilgisi.swift */,
+			);
+			path = Ortak;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2C4561509DDA1510B44552CF /* Takip */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DAD225A9CB568E8E1BF1AA21 /* Build configuration list for PBXNativeTarget "Takip" */;
+			buildPhases = (
+				8AA35C72C731FF0C832EE022 /* Sources */,
+				CEC250292AEF909691F9E1CD /* Resources */,
+				1FCDB7B6EFB71355B6727B92 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				ABBFF6AAC326B7CF6FC9AE6D /* PBXTargetDependency */,
+			);
+			name = Takip;
+			packageProductDependencies = (
+			);
+			productName = Takip;
+			productReference = 96CCE30C375358983E16AEC9 /* Takip.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5C581C62CAB777F41D3FBE99 /* TakipTestleri */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 647999BED96DD7B8896B59DC /* Build configuration list for PBXNativeTarget "TakipTestleri" */;
+			buildPhases = (
+				3EAD2AFC00330E67142DC40B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7BC5B3791BD7EFAC7128767E /* PBXTargetDependency */,
+			);
+			name = TakipTestleri;
+			packageProductDependencies = (
+			);
+			productName = TakipTestleri;
+			productReference = 9A7C746685C40FE0F68CC145 /* TakipTestleri.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		82A3E492DE76CF711AA303D5 /* TakipEkranTestleri */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E70D27CD420AD859FC4AFEF2 /* Build configuration list for PBXNativeTarget "TakipEkranTestleri" */;
+			buildPhases = (
+				D54518C8070266536E20C539 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				87069A297179CBAF23C83EFF /* PBXTargetDependency */,
+			);
+			name = TakipEkranTestleri;
+			packageProductDependencies = (
+			);
+			productName = TakipEkranTestleri;
+			productReference = B1928BC4AA801BC3904E3BFB /* TakipEkranTestleri.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		EEF9C1A89C23B42690403C54 /* TakipParca */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A5F7861F21FBE8E540D520BB /* Build configuration list for PBXNativeTarget "TakipParca" */;
+			buildPhases = (
+				AE09F15F0C22C1493A550BD4 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TakipParca;
+			packageProductDependencies = (
+			);
+			productName = TakipParca;
+			productReference = AD269C5F1DBA1B8F5AD81CE7 /* TakipParca.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6D3706CC151F4CBACFCFBFA6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					2C4561509DDA1510B44552CF = {
+						ProvisioningStyle = Automatic;
+					};
+					5C581C62CAB777F41D3FBE99 = {
+						ProvisioningStyle = Automatic;
+					};
+					82A3E492DE76CF711AA303D5 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 2C4561509DDA1510B44552CF;
+					};
+					EEF9C1A89C23B42690403C54 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = EE28EB294590F650730F1050 /* Build configuration list for PBXProject "Takip" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 26FB3BACE8E9E04674D46AC7;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8F3A6C476976CD375FC1DC74 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2C4561509DDA1510B44552CF /* Takip */,
+				EEF9C1A89C23B42690403C54 /* TakipParca */,
+				5C581C62CAB777F41D3FBE99 /* TakipTestleri */,
+				82A3E492DE76CF711AA303D5 /* TakipEkranTestleri */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CEC250292AEF909691F9E1CD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0C93D06F554A5E8CB2D8A077 /* Assets.xcassets in Resources */,
+				A6A244F2A407D9E8D8803AC0 /* www in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3EAD2AFC00330E67142DC40B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00992C44291217524888A681 /* PlanTestleri.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8AA35C72C731FF0C832EE022 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				663A22E52ABFA86EA339BADC /* AlarmBilgisi.swift in Sources */,
+				A03D2E3B86954C137D2B469F /* Kurucu.swift in Sources */,
+				3C591C0F5EA85E08F570D195 /* Plan.swift in Sources */,
+				98C5BEC5EADAFE5967B9985D /* Sesler.swift in Sources */,
+				0BA8D34F6CC9A5CB84873352 /* Sunucu.swift in Sources */,
+				BDBD43BAACB29CC7264F1B3E /* TakipApp.swift in Sources */,
+				ADE81A89EE8AE5D0F95646E0 /* WebEkrani.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AE09F15F0C22C1493A550BD4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				270DEC5BABF1A9E837C19596 /* AlarmBilgisi.swift in Sources */,
+				0538E82C1A290AB5FA863822 /* TakipParca.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D54518C8070266536E20C539 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				99525A5DECEEC33E1BE88E47 /* KabukTestleri.swift in Sources */,
+				6CD3304AD14E21DACDD627B7 /* KilitEkraniTestleri.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7BC5B3791BD7EFAC7128767E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2C4561509DDA1510B44552CF /* Takip */;
+			targetProxy = 01FA8E849F9E36F996FE4C1F /* PBXContainerItemProxy */;
+		};
+		87069A297179CBAF23C83EFF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2C4561509DDA1510B44552CF /* Takip */;
+			targetProxy = 06254F6A348EA685152DC7C9 /* PBXContainerItemProxy */;
+		};
+		ABBFF6AAC326B7CF6FC9AE6D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EEF9C1A89C23B42690403C54 /* TakipParca */;
+			targetProxy = 8F9B8AD0C3A55CDD6A081152 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2387A0DC1E9D8A9F68C5E676 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mchtgny.TakipTestleri;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Takip.app/Takip";
+			};
+			name = Debug;
+		};
+		2EADE42F96B35FE637C9B383 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = Parca/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mchtgny.takip.parca;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		34EA67FC5945E541607E0DC7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3D4AA905596CB37A53BEF54D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = Parca/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mchtgny.takip.parca;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		41935E1475E389E31D8166CB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mchtgny.TakipEkranTestleri;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Takip;
+			};
+			name = Debug;
+		};
+		5F2A5DB90349D12DCFDDD4B1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Uygulama/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mchtgny.takip;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		743934838C7B3C50B271DB41 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mchtgny.TakipTestleri;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Takip.app/Takip";
+			};
+			name = Release;
+		};
+		7E9604AD5E9A2F159847DFB1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mchtgny.TakipEkranTestleri;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Takip;
+			};
+			name = Release;
+		};
+		87335825422FB003612B83FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Uygulama/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mchtgny.takip;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A60CC0F4D2B66349626AECEA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		647999BED96DD7B8896B59DC /* Build configuration list for PBXNativeTarget "TakipTestleri" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2387A0DC1E9D8A9F68C5E676 /* Debug */,
+				743934838C7B3C50B271DB41 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A5F7861F21FBE8E540D520BB /* Build configuration list for PBXNativeTarget "TakipParca" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3D4AA905596CB37A53BEF54D /* Debug */,
+				2EADE42F96B35FE637C9B383 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DAD225A9CB568E8E1BF1AA21 /* Build configuration list for PBXNativeTarget "Takip" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				87335825422FB003612B83FC /* Debug */,
+				5F2A5DB90349D12DCFDDD4B1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E70D27CD420AD859FC4AFEF2 /* Build configuration list for PBXNativeTarget "TakipEkranTestleri" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				41935E1475E389E31D8166CB /* Debug */,
+				7E9604AD5E9A2F159847DFB1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EE28EB294590F650730F1050 /* Build configuration list for PBXProject "Takip" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A60CC0F4D2B66349626AECEA /* Debug */,
+				34EA67FC5945E541607E0DC7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6D3706CC151F4CBACFCFBFA6 /* Project object */;
+}

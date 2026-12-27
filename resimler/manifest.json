@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "841ABD24-B6C9-421B-A1DA-AF75DFD7C874",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "exportedFileName" : "FA4E2CDC-E14D-4782-8BA9-E7E96A0D529C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screenshot of main screen (ID 1)_0_39848EBD-17A8-40C4-9AFD-7C9F1F784DD3.png",
+        "timestamp" : 1798365331.732
+      }
+    ],
+    "testIdentifier" : "KabukTestleri/testKabuk()",
+    "testIdentifierURL" : "test://com.apple.xcode/Takip/TakipEkranTestleri/KabukTestleri/testKabuk"
+  }
+]
