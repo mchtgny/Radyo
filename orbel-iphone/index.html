@@ -20,12 +20,13 @@ const hata=e=>{goster('sec');$('b').textContent='Orbel';$('h').textContent=e.mes
 /* işçi, uygulamayı sunabilir hale gelmeden sayfa yenilenmez */
 const isci=async()=>{await navigator.serviceWorker.register('isci.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(r=>{navigator.serviceWorker.addEventListener('controllerchange',r,{once:true});setTimeout(r,3000)})};
 const kayitlar=j=>new Promise((ok,no)=>{const r=indexedDB.open('orbel-tel',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kayit');r.result.createObjectStore('dosya')};r.onerror=()=>no(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction(['kayit','dosya'],'readwrite');for(const[y,v]of Object.entries(j.kayit||{}))if(/^[a-z]+\/[\w.:@-]+$/i.test(y)&&v&&typeof v==='object')t.objectStore('kayit').put(v,y);for(const x of j.dosya||[])t.objectStore('dosya').put({veri:Uint8Array.from(atob(x.veri),c=>c.charCodeAt(0)).buffer,tur:x.tur},x.id);t.oncomplete=()=>{d.close();ok()};t.onerror=t.onabort=()=>{d.close();no(t.error)}}});
-const kur=async(a,j)=>{goster('yuk');$('b').textContent='Orbel kuruluyor';await isci();await K.kur(a,x=>$('i').style.width=Math.max(4,x*100)+'%');if(j){await kayitlar(j);if(typeof j.ayar==='string')try{localStorage.setItem('takip-defteri-pref',j.ayar)}catch{}}await K.sakla(a);navigator.storage?.persist?.().catch(()=>{});location.replace('./')};
-if(mobil&&!tekbas){$('b').textContent='Orbel’i telefonuna kur';goster('kur');return}
+const eskiAc=()=>{$('b').textContent='Güncelleme inemedi';$('a').textContent='Kayıtların yerinde duruyor. İnternetini kontrol edip uygulamayı sonra yeniden açabilirsin.';$('h').textContent='';goster('sec');$('s').textContent='Şimdilik uygulamayı aç';$('s').onclick=()=>location.replace('./?ac')};
+const kur=async(a,j)=>{goster('yuk');$('b').textContent=gun?'Orbel güncelleniyor':'Orbel kuruluyor';await isci();await K.kur(a,x=>$('i').style.width=Math.max(4,x*100)+'%');if(j){await kayitlar(j);if(typeof j.ayar==='string')try{localStorage.setItem('takip-defteri-pref',j.ayar)}catch{}}await K.sakla(a);navigator.storage?.persist?.().catch(()=>{});location.replace('./?ac')};
+const gun=await K.kurulu().catch(()=>null);if(mobil&&!tekbas&&!gun){$('b').textContent='Orbel’i telefonuna kur';goster('kur');return}
 if(!('serviceWorker'in navigator)||!self.indexedDB||!self.caches){goster('sec');$('s').hidden=true;$('a').hidden=true;$('h').textContent='Bu tarayıcı uygulamayı saklayamıyor. Gizli Tarama açıksa kapat.';return}
 goster('sec');
 $('s').onclick=()=>{const f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.hidden=true;document.body.append(f);f.onchange=async()=>{const x=f.files[0];f.remove();if(!x)return;$('h').textContent='';try{let j;try{j=JSON.parse(await x.text())}catch{throw Error('yedek')}if(j?.uygulama!=='orbel-iphone')throw Error('yedek');if(!j.anahtar)throw Error('anahtar');await kur(j.anahtar,j)}catch(e){hata(e)}};f.click()};
 /* anahtar cihazdaysa ama kopya silinmişse kendisi yeniden kurar */
-try{const a=await K.anahtar();if(a)await kur(a)}catch(e){hata(e)}
+try{const a=await K.anahtar();if(a)await kur(a)}catch(e){gun?eskiAc():hata(e)}
 })();
 </script></body></html>
