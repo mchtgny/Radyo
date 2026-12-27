@@ -18,5 +18,7 @@ await y({tur:'eksil',id:'dene1'});bak('silme',(await fetch('/_blob/dene1')).stat
 await y({tur:'kayit',json:'{"a":1}'});bak('kayit',(await(await fetch('/__kayit')).json()).a===1);await y({tur:'kayit',json:'{}'});
 bak('disari',(await fetch('/../Info.plist').catch(()=>({status:404}))).status===404);await y({tur:'renk',koyu:true});
 try{const w=await fetch('https://mchtgny.github.io/Radyo/namaz/vakit.json');bak('vakit',w.ok)}catch(e){R.push('vakit '+e)}
+await y({tur:'ses',liste:['001001','001002','002255','kotu']});let z;for(let i=0;i<40;i++){await new Promise(r=>setTimeout(r,500));z=await y({tur:'ses'});if(!z.suruyor)break}bak('ses indi',z.inen===3&&z.toplam===3);
+const sr=await fetch('/__ses/001001.mp3');bak('ses dosyasi',sr.ok);const au=new Audio(URL.createObjectURL(await sr.blob()));au.volume=0;await au.play();await new Promise(r=>setTimeout(r,1500));bak('ses caliyor '+au.duration.toFixed(1),au.currentTime>.5&&au.duration>3);au.pause();bak('olmayan ses',(await fetch('/__ses/114009.mp3')).status===404)
 }catch(e){R.push('HATA '+e)}k.textContent='KABUK '+R.join(', ')})();
 </script></body></html>

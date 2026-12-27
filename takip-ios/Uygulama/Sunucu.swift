@@ -41,6 +41,7 @@ final class Sunucu: NSObject, WKURLSchemeHandler {
     func bul(_ yol: String) -> (Data, String)? {
         if yol == "/__kayit" { return (try? Data(contentsOf: Depo.kayit)).map { ($0, "application/json; charset=utf-8") } }
         if yol.hasPrefix("/_blob/") { return Depo.ek(String(yol.dropFirst(7))) }
+        if yol.hasPrefix("/__ses/") { return Sesler.oku(String(yol.dropFirst(7).prefix(6))).map { ($0, "audio/mpeg") } }
         guard let www, !yol.contains("..") else { return nil }
         let u = www.appendingPathComponent(yol == "/" ? "index.html" : String(yol.dropFirst()))
         guard let d = try? Data(contentsOf: u, options: .mappedIfSafe) else { return nil }

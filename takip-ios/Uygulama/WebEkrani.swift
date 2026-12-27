@@ -58,6 +58,9 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             Depo.ekSil(id)
         case "renk":
             web?.window?.overrideUserInterfaceStyle = (m["koyu"] as? Bool ?? false) ? .dark : .light
+        case "ses":
+            if let l = m["liste"] as? [String] { Sesler.shared.indir(l) }
+            return Sesler.shared.durum()
         case "paylas":
             return await paylas(m)
         default:
