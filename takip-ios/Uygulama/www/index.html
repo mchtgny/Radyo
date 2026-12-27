@@ -8,4 +8,15 @@
 const d=document.getElementById('d'),yaz=r=>{d.textContent=r?'Kuruldu. Alarm: '+r.alarm+', bildirim: '+r.bildirim+(r.hata.length?', hata: '+r.hata.join('; '):''):'Bu sayfa iPhone uygulamasının içinde değil'},ol=e=>{d.textContent='Hata: '+e};
 document.getElementById('a').onclick=()=>{const t=new Date(Date.now()+20000);takipKopru.yolla([{id:'deneme',hm:String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'),days:[],ad:'Çayı kapat',on:true,due:+t}],[]).then(yaz,ol)};
 document.getElementById('b').onclick=()=>{const n=Date.now();takipKopru.yolla([],[{id:'il:1',at:n+20000,title:'Tansiyon ilacı',body:'Kahvaltıdan sonra 1 tablet'},{id:'not:1',at:n+23000,title:'Annemi ara',body:'Doktor randevusunu sor'},{id:'nz:1',at:n+26000,title:'Öğle vakti',body:'İstanbul'},{id:'not:kilo-hatirlat:1',at:n+29000,title:'Kilonu gir',body:'Tartıl ve yaz'}]).then(yaz,ol)};
+
+/* kabuk: sayfa sunumu, ek saklama, aralıklı okuma, kayıt aynası */
+(async()=>{const k=document.createElement('p');k.id='k';document.body.append(k);const y=m=>webkit.messageHandlers.takip.postMessage(m),R=[],bak=(a,b)=>R.push(a+(b?' tamam':' HATA'));try{
+bak('guvenli',isSecureContext);bak('mikrofon',!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia));
+bak('depo',await new Promise(r=>{const q=indexedDB.open('dene',1);q.onsuccess=()=>r(1);q.onerror=()=>r(0)}));
+await y({tur:'ek',id:'dene1',tip:'text/plain',veri:btoa('merhaba')});const a=await fetch('/_blob/dene1',{headers:{Range:'bytes=0-3'}});bak('ek',a.status===206&&await a.text()==='merh');
+await y({tur:'eksil',id:'dene1'});bak('silme',(await fetch('/_blob/dene1')).status===404);
+await y({tur:'kayit',json:'{"a":1}'});bak('kayit',(await(await fetch('/__kayit')).json()).a===1);await y({tur:'kayit',json:'{}'});
+bak('disari',(await fetch('/../Info.plist').catch(()=>({status:404}))).status===404);await y({tur:'renk',koyu:true});
+try{const w=await fetch('https://mchtgny.github.io/Radyo/namaz/vakit.json');bak('vakit',w.ok)}catch(e){R.push('vakit '+e)}
+}catch(e){R.push('HATA '+e)}k.textContent='KABUK '+R.join(', ')})();
 </script></body></html>

@@ -41,4 +41,9 @@ final class PlanTestleri: XCTestCase {
         XCTAssertEqual(Plan.bildirimZamani(b, kartVar: false).timeIntervalSince1970, 1000)
         XCTAssertEqual(Plan.bildirimZamani(b, kartVar: true).timeIntervalSince1970, 1120)
     }
+    func testAralik() {
+        XCTAssertEqual(Sunucu.aralik("bytes=0-3", 7), 0..<4); XCTAssertEqual(Sunucu.aralik("bytes=5-", 7), 5..<7)
+        XCTAssertEqual(Sunucu.aralik("bytes=-2", 7), 5..<7); XCTAssertNil(Sunucu.aralik("bytes=9-", 7)); XCTAssertNil(Sunucu.aralik("x", 7))
+        XCTAssertFalse(Depo.gecerli("../a")); XCTAssertTrue(Depo.gecerli("dmy_1-a"))
+    }
 }
