@@ -1,7 +1,7 @@
 // Google bağlantısı. İki yol var:
 //  - pencere: Google Identity Services token istemcisi (bilgisayar)
 //  - yönlendirme: aynı sekmede Google'a gidip dönme (iPad/iPhone varsayılanı, pencere engeli olmaz)
-import { CLIENT_ID, IZIN, REDIRECT_URI } from './ayar.js?v=3';
+import { CLIENT_ID, IZIN, REDIRECT_URI } from './ayar.js?v=4';
 
 const ANAHTAR = 'izleme.google', BEKLEYEN = 'izleme.bekleyen';
 const depo = {

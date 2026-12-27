@@ -1,7 +1,7 @@
-import { CLIENT_ID, ORIGIN, REDIRECT_URI, API_AC, ISTEMCI_AYAR } from './ayar.js?v=3';
-import * as G from './google.js?v=3';
-import * as Y from './youtube.js?v=3';
-import * as P from './plan.js?v=3';
+import { CLIENT_ID, ORIGIN, REDIRECT_URI, API_AC, ISTEMCI_AYAR } from './ayar.js?v=4';
+import * as G from './google.js?v=4';
+import * as Y from './youtube.js?v=4';
+import * as P from './plan.js?v=4';
 
 const $ = s => document.querySelector(s);
 const kac = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -279,7 +279,7 @@ function oynat(id) {
   apiYukle().then(YT => {
     if (oynayan !== id || !oy.open) return;
     oyn = new YT.Player('film', { host: 'https://www.youtube-nocookie.com', videoId: id, width: '100%', height: '100%', playerVars: { playsinline: 1, autoplay: 1, rel: 0, hl: 'tr', origin: location.origin },
-      events: { onStateChange: e => { if (e.data === 0) filmBitti(id); }, onError: () => filmYok() } });
+      events: { onStateChange: e => { if (e.data === 0) filmBitti(id); }, onError: e => { const n = $('#oyAlt .s'); if (n && oynayan === id) n.textContent = `Burada oynatılamadı (YouTube kodu ${e.data}). “YouTube’da aç”a dokun.`; } } });
   }, filmYok);
 }
 function filmYok() { const f = oy.querySelector('.film'); if (f) f.innerHTML = '<p>Bu video burada oynatılamıyor. “YouTube’da aç”a dokun.</p>'; }

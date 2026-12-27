@@ -1,5 +1,5 @@
 // YouTube Data API v3, yalnızca okuma.
-import { jeton, gecersizSay } from './google.js?v=3';
+import { jeton, gecersizSay } from './google.js?v=4';
 
 export class YTHata extends Error { constructor(kod, ayrinti = '') { super(kod); this.kod = kod; this.ayrinti = ayrinti; } }
 
