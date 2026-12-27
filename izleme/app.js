@@ -1,7 +1,7 @@
-import { CLIENT_ID, ORIGIN, REDIRECT_URI, API_AC, ISTEMCI_AYAR } from './ayar.js';
-import * as G from './google.js';
-import * as Y from './youtube.js';
-import * as P from './plan.js';
+import { CLIENT_ID, ORIGIN, REDIRECT_URI, API_AC, ISTEMCI_AYAR } from './ayar.js?v=3';
+import * as G from './google.js?v=3';
+import * as Y from './youtube.js?v=3';
+import * as P from './plan.js?v=3';
 
 const $ = s => document.querySelector(s);
 const kac = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
