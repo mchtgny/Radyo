@@ -62,7 +62,9 @@
     var e = await cikar(hazirla(d, n)), A = J.anahtarlar, D = e.length, z = [], m = -1e9, i, j, s;
     for (i = 0; i < A.length; i++) { s = J.yanlilik[i]; for (j = 0; j < D; j++) s += e[j] * W[i * D + j]; s *= J.olcek; z.push(s); if (s > m) m = s; }
     for (s = 0, i = 0; i < z.length; i++) { z[i] = Math.exp(z[i] - m); s += z[i]; }
-    return A.map(function (k, i) { return { k: k, p: z[i] / s }; }).sort(function (a, b) { return b.p - a.p; }).slice(0, 5);
+    // compact fingerprint of the picture, so the app can remember machines the person has confirmed
+    for (m = 0, j = 0; j < D; j++) m += e[j] * e[j]; m = Math.sqrt(m) || 1; var v = new Int8Array(D); for (j = 0; j < D; j++) v[j] = Math.max(-127, Math.min(127, Math.round(e[j] / m * 512)));
+    var L = A.map(function (k, i) { return { k: k, p: z[i] / s }; }).sort(function (a, b) { return b.p - a.p; }).slice(0, 5); L.e = v; return L;
   }
   async function birak() { var o = oturum; oturum = null; W = null; if (o) await o.release(); }
 

@@ -1,4 +1,4 @@
-Image encoder: TinyCLIP auto ViT-63M/32 (LAION+YFCC-400M), 4-bit quantised.
+Image encoder: TinyCLIP auto ViT-63M/32 (LAION+YFCC-400M), quantised to 8-bit (first 6 layers) and 4-bit (rest).
 MIT License, Copyright (c) Microsoft Corporation; includes code from CLIP (OpenAI) and OpenCLIP, MIT.
 
 onnxruntime-web: MIT License, Copyright (c) Microsoft Corporation.
