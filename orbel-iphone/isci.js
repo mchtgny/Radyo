@@ -1,4 +1,4 @@
-const SURUM = '584f231179';
+const SURUM = 'c2cd91f73d';
 /* Uygulama, cihazda çözülmüş kopyasından açılır; internet gerekmez. Kopya yoksa kurulum sayfası gelir. */
 const KOK = new URL('./', self.location).href, DURUM = 'orbeltel-durum', KABUK = ['', 'kilit.js', 'manifest.webmanifest', 'simge/180.png', 'simge/192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(DURUM).then(c => c.addAll(KABUK.map(u => new Request(KOK + u, { cache: 'no-cache' })))).then(() => self.skipWaiting())));
