@@ -36,11 +36,31 @@ window.OrbelKilit = (() => {
     for (const x of await caches.keys()) if (x.startsWith(ON) && x !== ON + p.surum) await caches.delete(x);
     return true;
   }
-  /* uygulama açıkken yeni sürüm çıkarsa üstte bir düğme belirir; yazılan bir şey yarıda kesilmez */
+  /* güncelleme bitince bir sonraki açılış kısa bir haber gösterir */
+  const haberle = () => { try { localStorage.setItem('orbel-guncellendi', '1'); } catch {} };
+  /* Uygulama açıkken yeni sürüm çıkarsa arkada sessizce iner, hiçbir şey sorulmaz. Yeni hale ancak kullanıcı henüz bir şeye
+     dokunmamışken ya da uygulamaya geri dönünce geçilir; yazı yazılırken, pencere açıkken, ses çalarken beklenir. */
   if (window.ORBEL_KABUK !== true && 'serviceWorker' in navigator) {
-    let son = 0; const bak = () => { if (document.hidden || Date.now() - son < 6e5 || !navigator.onLine) return; son = Date.now(); navigator.serviceWorker.ready.then(r => r.update()).catch(() => {}); };
-    addEventListener('load', () => setTimeout(bak, 4000)); document.addEventListener('visibilitychange', bak);
-    navigator.serviceWorker.addEventListener('message', e => { if (e.data !== 'yeni-surum' || document.getElementById('orYeni')) return; const b = document.createElement('button'); b.id = 'orYeni'; b.type = 'button'; b.textContent = 'Yeni sürüm hazır, güncelle'; b.style.cssText = 'position:fixed;z-index:99999;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);min-height:46px;padding:0 20px;border:0;border-radius:23px;background:#54479A;color:#fff;font:650 16px/1 -apple-system,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap'; b.onclick = () => location.replace('./?guncelle'); document.body.append(b); });
+    let son = 0, iniyor = false, hazir = false, dokundu = false, gizli = 0; const calan = new Set, kaynak = new Set;
+    const oynat = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { calan.add(this); return oynat.apply(this, arguments); };
+    if (window.AudioScheduledSourceNode) for (const S of [window.OscillatorNode, window.AudioBufferSourceNode, window.ConstantSourceNode]) if (S && S.prototype.start) { const b = S.prototype.start; S.prototype.start = function () { kaynak.add(this); this.addEventListener('ended', () => kaynak.delete(this)); return b.apply(this, arguments); }; }
+    const sayfa = () => location.hash.slice(1);
+    const mesgul = () => { for (const a of calan) if (a.paused || a.ended) calan.delete(a); const f = document.activeElement;
+      return calan.size > 0 || kaynak.size > 0 || !!(f && f.matches('input,textarea,select,[contenteditable="true"]')) || !!document.querySelector('.tk-ov,.pop-ov,.sy-ek'); };
+    const gec = () => { if (!hazir || dokundu || document.hidden || mesgul()) return; hazir = false; try { sessionStorage.setItem('orbel-sayfa', sayfa()); } catch {} haberle(); location.reload(); };
+    const haber = () => { let v = null; try { v = localStorage.getItem('orbel-guncellendi'); localStorage.removeItem('orbel-guncellendi'); } catch {} if (!v || document.getElementById('orHaber')) return;
+      const n = (/Orbel sürüm ([\d.]+)/.exec(document.documentElement.innerHTML) || [])[1], b = document.createElement('div'); b.id = 'orHaber'; b.setAttribute('role', 'status'); b.textContent = 'Orbel güncellendi' + (n ? ', sürüm ' + n : '');
+      b.style.cssText = 'position:fixed;z-index:99999;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);padding:14px 20px;border-radius:23px;background:#54479A;color:#fff;font:650 16px/1.2 -apple-system,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap;transition:opacity .3s';
+      b.onclick = () => b.remove(); document.body.append(b); setTimeout(() => { b.style.opacity = '0'; setTimeout(() => b.remove(), 350); }, 4500); };
+    const indir = async () => { if (iniyor || hazir) return; iniyor = true; try { const a = await anahtar(); if (a && await kur(a)) hazir = true; } catch {} iniyor = false; gec(); };
+    const bak = () => { if (document.hidden || Date.now() - son < 6e5 || !navigator.onLine) return; son = Date.now(); navigator.serviceWorker.ready.then(r => r.update()).catch(() => {}).then(indir); };
+    ['pointerdown', 'touchstart', 'keydown'].forEach(t => addEventListener(t, () => { dokundu = true; }, { capture: true, passive: true }));
+    addEventListener('load', () => { setTimeout(bak, 1500); setTimeout(haber, 700);
+      let y = ''; try { y = sessionStorage.getItem('orbel-sayfa') || ''; sessionStorage.removeItem('orbel-sayfa'); } catch {}
+      if (/^[a-z]+$/.test(y) && y !== 'gun') setTimeout(() => { const b = !dokundu && document.querySelector('[data-tab="' + y + '"]'); if (b) b.click(); }, 250); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { gizli = Date.now(); return; }
+      if (Date.now() - gizli > (/^(not|hatim)$/.test(sayfa()) ? 6e5 : 3e4)) { dokundu = false; gec(); } bak(); });
+    navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'yeni-surum') indir(); });
   }
-  return { anahtar, sakla, kur, kurulu };
+  return { anahtar, sakla, kur, kurulu, haberle };
 })();
