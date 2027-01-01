@@ -1,4 +1,4 @@
-const SURUM = '8237bbaa4b';
+const SURUM = 'c0781241be';
 /* simge: beyaz kadran */
 /* Uygulama, cihazda çözülmüş kopyasından açılır; internet gerekmez. Kopya yoksa kurulum sayfası gelir. */
 const KOK = new URL('./', self.location).href, DURUM = 'orbeltel-durum', KABUK = ['', 'kilit.js', 'manifest.webmanifest', 'simge/180.png', 'simge/192.png'];
